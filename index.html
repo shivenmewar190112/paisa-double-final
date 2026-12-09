@@ -1,0 +1,2202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>25 Din Mein Paisa Double</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bungee&family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cosmos: #090714;
+      --card-glass: rgba(18, 16, 36, 0.88);
+      --border-glow: rgba(255, 255, 255, 0.14);
+      --neon-gold: #FFD60A;
+      --neon-pink: #FF2A85;
+      --neon-cyan: #00F5D4;
+      --neon-indigo: #6366F1;
+      --neon-emerald: #10B981;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      background-color: var(--bg-cosmos);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(99, 102, 241, 0.28) 0%, transparent 42%),
+        radial-gradient(circle at 88% 15%, rgba(255, 42, 133, 0.24) 0%, transparent 40%),
+        radial-gradient(circle at 50% 88%, rgba(0, 245, 212, 0.18) 0%, transparent 48%),
+        linear-gradient(180deg, #090714 0%, #0E0B22 50%, #080712 100%);
+      color: #F8FAFC;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    .font-bungee { font-family: 'Bungee', cursive, sans-serif; }
+    .font-anton { font-family: 'Anton', Impact, sans-serif; letter-spacing: 0.03em; }
+    .font-mono-code { font-family: 'JetBrains Mono', monospace; }
+
+    /* Prevent iOS Safari auto-zoom on input focus while keeping desktop crisp */
+    @media (max-width: 639px) {
+      input[type="text"],
+      textarea {
+        font-size: 16px !important;
+      }
+    }
+
+    /* Hide horizontal scrollbars for clean mobile tab & chip strips */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Adaptive Chat Shell Heights: Mobile -> Tablet -> Desktop */
+    .chat-shell {
+      height: clamp(410px, 56dvh, 490px);
+    }
+    @media (min-width: 640px) {
+      .chat-shell {
+        height: 515px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .chat-shell {
+        height: 560px;
+      }
+    }
+
+    /* Glass-Pop Arcade Cards */
+    .glass-pop {
+      background: var(--card-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1.5px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+    }
+
+    /* Tactile 3D Spring Arcade Buttons (44px+ comfortable touch targets on touch screens) */
+    .btn-spring {
+      border: 2px solid #090714;
+      box-shadow: 0 4px 0 #05040A, 0 8px 18px rgba(0, 0, 0, 0.45);
+      transition: transform 0.1s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.1s ease, filter 0.15s ease;
+      cursor: pointer;
+      user-select: none;
+    }
+    @media (hover: hover) {
+      .btn-spring:hover {
+        transform: translateY(-2px);
+        filter: brightness(1.06);
+        box-shadow: 0 6px 0 #05040A, 0 12px 24px rgba(0, 0, 0, 0.55);
+      }
+    }
+    .btn-spring:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #05040A, 0 3px 8px rgba(0, 0, 0, 0.4);
+    }
+    .btn-spring:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    /* Live Desi Hustle Marquee Ticker */
+    .ticker-bar {
+      background: linear-gradient(90deg, #1E1B4B, #4C1D95, #831843, #1E1B4B);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+      overflow: hidden;
+      white-space: nowrap;
+      padding-top: max(0.35rem, env(safe-area-inset-top, 0px));
+    }
+    .ticker-scroll {
+      display: inline-block;
+      animation: marqueeLoop 34s linear infinite;
+    }
+    .ticker-scroll:hover {
+      animation-play-state: paused;
+    }
+    @keyframes marqueeLoop {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* 3D Tiltable Holographic Dhandha Pass */
+    .pass-wrap {
+      perspective: 1000px;
+    }
+    .dhandha-pass-holo {
+      transform-style: preserve-3d;
+      transition: transform 0.14s ease-out;
+      background: linear-gradient(135deg, rgba(49, 46, 129, 0.92) 0%, rgba(131, 24, 67, 0.88) 52%, rgba(6, 95, 70, 0.9) 100%);
+      border: 1.5px solid rgba(255, 214, 10, 0.45);
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.6), 0 0 28px rgba(255, 42, 133, 0.22);
+    }
+
+    /* Stage Pop-In */
+    .stage-enter {
+      animation: stagePop 0.26s cubic-bezier(0.18, 0.89, 0.32, 1.24) forwards;
+    }
+    @keyframes stagePop {
+      0% { opacity: 0; transform: translateY(10px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    /* Kanjoos Roast Shake */
+    .shake-card {
+      animation: shakeIt 0.42s cubic-bezier(.36,.07,.19,.97) both;
+    }
+    @keyframes shakeIt {
+      10%, 90% { transform: translate3d(-3px, 0, 0); }
+      20%, 80% { transform: translate3d(5px, 0, 0); }
+      30%, 50%, 70% { transform: translate3d(-6px, 0, 0); }
+      40%, 60% { transform: translate3d(6px, 0, 0); }
+    }
+
+    /* Floating Sticker Toast */
+    .sticker-pop {
+      animation: stickerFly 2.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes stickerFly {
+      0% { opacity: 0; transform: translate(-50%, 22px) scale(0.75) rotate(-4deg); }
+      18% { opacity: 1; transform: translate(-50%, 0) scale(1.06) rotate(2deg); }
+      82% { opacity: 1; transform: translate(-50%, -6px) scale(1) rotate(-1deg); }
+      100% { opacity: 0; transform: translate(-50%, -28px) scale(0.9); }
+    }
+
+    /* Typing Dots */
+    .dot-bounce { animation: dotJump 1s infinite ease-in-out; }
+    .dot-bounce:nth-child(2) { animation-delay: 0.16s; }
+    .dot-bounce:nth-child(3) { animation-delay: 0.32s; }
+    @keyframes dotJump {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-4px); opacity: 1; }
+    }
+
+    /* Ambient Floating Particles */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      filter: blur(70px);
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      animation: floatOrb 12s ease-in-out infinite alternate;
+    }
+    @keyframes floatOrb {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(24px, -28px) scale(1.08); }
+    }
+
+    /* Custom Scrollbars on Desktop */
+    @media (min-width: 640px) {
+      ::-webkit-scrollbar { width: 6px; height: 6px; }
+      ::-webkit-scrollbar-track { background: rgba(15, 13, 30, 0.6); }
+      ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.22); border-radius: 999px; }
+    }
+  </style>
+</head>
+<body class="flex flex-col relative">
+
+  <!-- DECORATIVE LAYERS (STRICTLY POINTER-EVENTS-NONE) -->
+  <div class="ambient-orb w-56 h-56 sm:w-72 sm:h-72 bg-[#6366F1] top-24 -left-16"></div>
+  <div class="ambient-orb w-64 h-64 sm:w-80 sm:h-80 bg-[#FF2A85] bottom-16 -right-16" style="animation-delay: -5s;"></div>
+  <canvas id="confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+  <div id="sticker-toast-layer" class="fixed top-24 sm:top-28 left-1/2 z-50 pointer-events-none"></div>
+
+  <!-- =================================================================== -->
+  <!-- LIVE DESI HUSTLE MARQUEE TICKER                                      -->
+  <!-- =================================================================== -->
+  <div class="ticker-bar pb-1.5 font-mono-code text-[10px] sm:text-[11px] font-bold text-[#FFD60A] relative z-20">
+    <div class="ticker-scroll">
+      <span class="mx-4 sm:mx-6">🚨 BREAKING: Sharma ji ka ladka abhi bhi ₹99 ka PDF bech ke pocket money nikal raha hai!</span>
+      <span class="mx-2 sm:mx-3 text-[#00F5D4]">✦</span>
+      <span class="mx-4 sm:mx-6">👓 BABU BHAIYA NOTICE: Tough Customer DM Arena sirf ₹39 VIP Seth members ke liye khulta hai!</span>
+      <span class="mx-2 sm:mx-3 text-[#FF2A85]">✦</span>
+      <span class="mx-4 sm:mx-6">💸 ZERO CAPITAL RULE: Pehle 3 paying clients UPI pe close kar, uske baad ₹1 kharch kar!</span>
+      <span class="mx-2 sm:mx-3 text-[#FFD60A]">✦</span>
+      <span class="mx-4 sm:mx-6">🚨 BREAKING: Sharma ji ka ladka abhi bhi ₹99 ka PDF bech ke pocket money nikal raha hai!</span>
+      <span class="mx-2 sm:mx-3 text-[#00F5D4]">✦</span>
+      <span class="mx-4 sm:mx-6">👓 BABU BHAIYA NOTICE: Tough Customer DM Arena sirf ₹39 VIP Seth members ke liye khulta hai!</span>
+      <span class="mx-2 sm:mx-3 text-[#FF2A85]">✦</span>
+      <span class="mx-4 sm:mx-6">💸 ZERO CAPITAL RULE: Pehle 3 paying clients UPI pe close kar, uske baad ₹1 kharch kar!</span>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- ADAPTIVE STICKY HEADER (MOBILE / TABLET / DESKTOP PC)               -->
+  <!-- =================================================================== -->
+  <header class="sticky top-0 z-30 bg-[#090714]/92 backdrop-blur-xl border-b border-white/15 pt-2 sm:pt-2.5">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 pb-2 sm:pb-2.5 flex items-center justify-between gap-2">
+      
+      <!-- Clean Brand Logo -->
+      <button type="button" onclick="goStage(1)" class="flex items-center gap-2 sm:gap-2.5 text-left group cursor-pointer min-w-0">
+        <div class="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#FFD60A] via-[#FF2A85] to-[#6366F1] p-[2px] shadow-lg group-hover:-rotate-3 transition-transform shrink-0">
+          <div class="w-full h-full rounded-[10px] sm:rounded-[14px] bg-[#0D0B1E] font-bungee text-xs sm:text-sm text-[#FFD60A] flex items-center justify-center">
+            25D
+          </div>
+        </div>
+        <div class="min-w-0">
+          <div class="font-bungee text-xs sm:text-base lg:text-lg text-white leading-tight tracking-tight truncate">
+            25 DIN MEIN <span class="bg-gradient-to-r from-[#FFD60A] via-[#FF2A85] to-[#00F5D4] bg-clip-text text-transparent">PAISA DOUBLE</span>
+          </div>
+        </div>
+      </button>
+
+      <!-- Responsive Action Controls (44px min-height touch targets on mobile) -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <!-- Spin Jugaad Wheel -->
+        <button type="button" onclick="openWheelModal()" class="btn-spring min-h-[40px] sm:min-h-[38px] bg-gradient-to-r from-[#FF2A85] to-[#8B5CF6] text-white px-2.5 sm:px-3.5 py-1.5 rounded-xl font-extrabold text-[11px] sm:text-xs flex items-center gap-1">
+          <span>🎡</span>
+          <span class="hidden xs:inline sm:inline">Spin</span>
+          <span class="hidden md:inline">Jugaad</span>
+        </button>
+
+        <!-- Sound Toggle -->
+        <button type="button" id="sound-btn" onclick="toggleSound()" title="Toggle Sound FX" class="btn-spring min-h-[40px] min-w-[40px] sm:min-h-[38px] sm:min-w-[38px] bg-[#1B1836] text-white px-2 py-1.5 rounded-xl text-xs font-extrabold flex items-center justify-center">
+          🔊
+        </button>
+
+        <!-- Language Toggle -->
+        <button type="button" onclick="toggleLang()" class="btn-spring min-h-[40px] sm:min-h-[38px] bg-[#1B1836] text-[#00F5D4] px-2.5 sm:px-3 py-1.5 rounded-xl font-mono-code text-[11px] sm:text-xs font-extrabold flex items-center gap-1.5">
+          <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#00F5D4]"></span>
+          <span id="lang-label" class="hidden sm:inline">HINGLISH</span>
+          <span id="lang-label-short" class="sm:hidden">HI</span>
+        </button>
+
+        <!-- Rate Idea Scorecard -->
+        <button type="button" onclick="openRateModal()" class="btn-spring min-h-[40px] sm:min-h-[38px] bg-gradient-to-r from-[#FFD60A] to-[#F59E0B] text-[#090714] px-2.5 sm:px-3.5 py-1.5 rounded-xl font-extrabold text-[11px] sm:text-xs">
+          ★ <span class="hidden sm:inline">Rate Idea</span><span class="sm:hidden">Rate</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Adaptive 4-Stage Navigation: Snap-Scroll Strip on Mobile, 4-Column Grid on Tablet/Desktop -->
+    <div class="bg-[#0D0B1E]/95 border-t border-white/10 px-3 sm:px-6 lg:px-8 py-2">
+      <div class="max-w-7xl mx-auto flex sm:grid sm:grid-cols-4 gap-2 overflow-x-auto no-scrollbar snap-x snap-mandatory">
+        <button type="button" id="tab-btn-1" onclick="goStage(1)" class="snap-start shrink-0 min-h-[40px] py-2 px-3.5 sm:px-2 rounded-xl font-mono-code text-[11px] sm:text-xs font-extrabold bg-gradient-to-r from-[#FF2A85] to-[#8B5CF6] text-white shadow-md whitespace-nowrap sm:truncate cursor-pointer">
+          01. LAXMI CHIT FUND
+        </button>
+        <button type="button" id="tab-btn-2" onclick="goStage(2)" class="snap-start shrink-0 min-h-[40px] py-2 px-3.5 sm:px-2 rounded-xl font-mono-code text-[11px] sm:text-xs font-extrabold bg-white/5 text-slate-300 hover:bg-white/10 whitespace-nowrap sm:truncate cursor-pointer">
+          02. BABU BHAIYA
+        </button>
+        <button type="button" id="tab-btn-3" onclick="goStage(3)" class="snap-start shrink-0 min-h-[40px] py-2 px-3.5 sm:px-2 rounded-xl font-mono-code text-[11px] sm:text-xs font-extrabold bg-white/5 text-[#FFD60A] hover:bg-white/10 whitespace-nowrap sm:truncate cursor-pointer">
+          🔒 03. DM ARENA
+        </button>
+        <button type="button" id="tab-btn-4" onclick="goStage(4)" class="snap-start shrink-0 min-h-[40px] py-2 px-3.5 sm:px-2 rounded-xl font-mono-code text-[11px] sm:text-xs font-extrabold bg-white/5 text-slate-300 hover:bg-white/10 whitespace-nowrap sm:truncate cursor-pointer">
+          04. CRISIS LAB
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =================================================================== -->
+  <!-- MAIN WORKSPACE (MOBILE -> TABLET -> LAPTOP/DESKTOP)                 -->
+  <!-- =================================================================== -->
+  <main class="relative z-10 flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 lg:px-8 py-3.5 sm:py-6 space-y-4 sm:space-y-5">
+
+    <!-- 3-STEP FIRST-TIMER QUICK GUIDE STRIP (COLLAPSIBLE ON ALL SCREENS) -->
+    <div id="first-timer-strip" class="glass-pop rounded-2xl p-3 sm:p-4">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="px-2 py-0.5 rounded-md bg-[#FFD60A] text-[#090714] font-mono-code text-[10px] font-extrabold shrink-0">HOW IT WORKS</span>
+          <span class="text-xs font-semibold text-slate-200 truncate">₹0 idea to closing real paying buyers in 3 steps</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="guide-toggle-btn" onclick="toggleGuideBody()" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-mono-code text-[11px] font-bold text-[#00F5D4] cursor-pointer">
+            ▴ Hide
+          </button>
+          <button type="button" onclick="document.getElementById('first-timer-strip').classList.add('hidden')" class="px-2.5 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 font-mono-code text-[11px] font-bold text-slate-300 cursor-pointer">
+            ✕
+          </button>
+        </div>
+      </div>
+      <div id="guide-steps-grid" class="grid grid-cols-1 sm:grid-cols-3 gap-2 sm:gap-2.5 mt-2.5">
+        <button type="button" onclick="goStage(1)" class="btn-spring bg-[#161330] hover:bg-[#1E1A40] p-2.5 sm:p-3 rounded-xl text-left flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-lg bg-[#FF2A85] text-white font-mono-code font-extrabold text-xs flex items-center justify-center shrink-0">1</span>
+          <div>
+            <div class="text-xs font-extrabold text-white">Chat Free w/ Laxmi Chit Fund</div>
+            <div class="text-[11px] text-slate-300">Ask anything or test a rough hustle idea for fun ROI math.</div>
+          </div>
+        </button>
+        <button type="button" onclick="handoffToBabuBhaiya()" class="btn-spring bg-[#161330] hover:bg-[#1E1A40] p-2.5 sm:p-3 rounded-xl text-left flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-lg bg-[#00F5D4] text-[#090714] font-mono-code font-extrabold text-xs flex items-center justify-center shrink-0">2</span>
+          <div>
+            <div class="text-xs font-extrabold text-white">Shape Pricing w/ Babu Bhaiya</div>
+            <div class="text-[11px] text-slate-300">Get street-smart pricing & a 7-day action plan.</div>
+          </div>
+        </button>
+        <button type="button" onclick="handleDmArenaAccess()" class="btn-spring bg-[#161330] hover:bg-[#1E1A40] p-2.5 sm:p-3 rounded-xl text-left flex items-start gap-2.5">
+          <span class="w-6 h-6 rounded-lg bg-[#FFD60A] text-[#090714] font-mono-code font-extrabold text-xs flex items-center justify-center shrink-0">3</span>
+          <div>
+            <div id="guide-step3-title" class="text-xs font-extrabold text-[#FFD60A]">🔒 ₹39 VIP DM Arena & Decoder</div>
+            <div class="text-[11px] text-slate-300">Battle 3 stubborn buyers & decode real WhatsApp/IG DMs.</div>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- TOP HUD ROW: COMPACT ON MOBILE, BALANCED 2-COL ON TABLET & LAPTOP/PC -->
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-4 items-stretch">
+      
+      <!-- 3D Tiltable Holographic Dhandha Pass Card (7 Cols on Tablet/Desktop) -->
+      <div class="md:col-span-7 pass-wrap">
+        <div id="dhandha-pass-card" class="dhandha-pass-holo rounded-2xl p-3.5 sm:p-5 h-full flex flex-col justify-between gap-2.5 sm:gap-3">
+          <div class="flex items-start justify-between gap-2.5 sm:gap-3">
+            <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+              <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#FFD60A] text-[#090714] flex items-center justify-center text-xl sm:text-2xl shadow-md shrink-0">
+                😎
+              </div>
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                  <span class="font-mono-code text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#FFD60A] text-[#090714]">PASS #0420</span>
+                  <span id="vip-badge-pill" class="font-mono-code text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-black/45 text-[#FF85B3] border border-[#FF2A85]/50">🔒 FREE TIER</span>
+                </div>
+                <h2 class="text-xs sm:text-base font-extrabold text-white mt-1 sm:mt-1.5 leading-snug truncate">
+                  Active: <span id="hud-idea-label" class="text-[#00F5D4]">Exploring Zero-Cost Ideas</span>
+                </h2>
+              </div>
+            </div>
+
+            <button type="button" onclick="openWheelModal()" class="btn-spring min-h-[38px] bg-gradient-to-r from-[#FFD60A] to-[#F59E0B] text-[#090714] px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl font-extrabold text-[11px] sm:text-xs shrink-0">
+              🎡 Spin
+            </button>
+          </div>
+
+          <!-- XP / Streak / Mood Strip -->
+          <div class="grid grid-cols-3 gap-2 sm:gap-2.5 pt-2 border-t border-white/15 font-mono-code">
+            <div class="bg-black/35 border border-white/10 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2">
+              <div class="text-[8px] sm:text-[9px] font-bold text-slate-300">HUSTLE XP</div>
+              <div class="text-xs sm:text-base font-extrabold text-[#00F5D4]"><span id="hud-xp">100</span> XP</div>
+            </div>
+            <div class="bg-black/35 border border-white/10 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2">
+              <div class="text-[8px] sm:text-[9px] font-bold text-slate-300">STREAK</div>
+              <div class="text-xs sm:text-base font-extrabold text-[#FFD60A]">🔥 <span id="hud-streak">1</span>x</div>
+            </div>
+            <div class="bg-black/35 border border-white/10 rounded-xl px-2.5 sm:px-3 py-1.5 sm:py-2">
+              <div class="text-[8px] sm:text-[9px] font-bold text-slate-300">BABU MOOD</div>
+              <div id="hud-mood" class="text-[11px] sm:text-sm font-extrabold text-[#38BDF8] truncate">🧐 Curious</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Live Arena Status Card (5 Cols on Tablet/Desktop) -->
+      <div class="md:col-span-5 glass-pop rounded-2xl p-3.5 sm:p-5 flex flex-col justify-between gap-2.5 sm:gap-3">
+        <div class="flex items-center justify-between">
+          <span class="font-mono-code text-[11px] sm:text-xs font-extrabold text-[#FFD60A]">⚡ LIVE ARENA STATUS</span>
+          <span id="hud-status-pill" class="font-mono-code text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#10B981]/20 text-[#00F5D4] border border-[#00F5D4]/40">READY</span>
+        </div>
+        <p id="hud-status-desc" class="hidden sm:block text-xs sm:text-sm text-slate-200 leading-relaxed">
+          Start with <span class="text-[#FFD60A] font-bold">Laxmi Chit Fund Official</span>—ask anything or pitch a business, then pass to <span class="text-[#00F5D4] font-bold">Babu Bhaiya</span> for his <span class="text-[#FF85B3] font-bold">₹39 VIP</span> challenge!
+        </p>
+        <div class="grid grid-cols-2 gap-2 sm:gap-2.5">
+          <button type="button" onclick="handoffToBabuBhaiya()" class="btn-spring min-h-[42px] bg-gradient-to-r from-[#00F5D4] to-[#10B981] text-[#090714] py-2 px-2.5 sm:px-3 rounded-xl font-extrabold text-[11px] sm:text-xs text-center">
+            👓 Babu Bhaiya →
+          </button>
+          <button type="button" id="hud-vip-room-btn" onclick="handleDmArenaAccess()" class="btn-spring min-h-[42px] bg-[#1B1836] text-[#FFD60A] border border-[#FFD60A]/40 py-2 px-2.5 sm:px-3 rounded-xl font-extrabold text-[11px] sm:text-xs text-center">
+            🚪 ₹39 VIP Room
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================================= -->
+    <!-- STAGE 01: LAXMI CHIT FUND OFFICIAL                                -->
+    <!-- ================================================================= -->
+    <section id="stage-1" class="stage-enter space-y-4 sm:space-y-5">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+        
+        <!-- Left 7 Cols on Tablet/Desktop: Live Multi-Turn Chat -->
+        <div class="md:col-span-7 glass-pop rounded-2xl flex flex-col chat-shell overflow-hidden">
+          <div class="px-3.5 sm:px-4 py-2.5 sm:py-3 bg-gradient-to-r from-[#312E81]/90 via-[#581C87]/85 to-[#831843]/85 border-b border-white/15 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FFD60A] text-[#090714] font-bungee text-xs sm:text-sm flex items-center justify-center shrink-0">
+                LC
+              </div>
+              <div class="min-w-0">
+                <div class="text-xs sm:text-sm font-extrabold text-white flex items-center gap-1.5">
+                  <span class="truncate">Laxmi Chit Fund Official</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#00F5D4] text-[#090714] font-mono-code text-[9px] font-extrabold shrink-0">FREE</span>
+                </div>
+                <div class="font-mono-code text-[10px] text-slate-200 truncate">Ask anything or pitch • Say "Babu Bhaiya ko bulao"</div>
+              </div>
+            </div>
+            <button type="button" onclick="resetStage1Chat()" class="btn-spring min-h-[36px] bg-white/10 text-white px-2.5 py-1 rounded-lg font-mono-code text-[10px] font-bold shrink-0">
+              ↻ Reset
+            </button>
+          </div>
+
+          <!-- Messages Feed -->
+          <div id="s1-feed" class="flex-1 p-3 sm:p-4 overflow-y-auto space-y-3"></div>
+
+          <!-- Typing Indicator -->
+          <div id="s1-typing" class="hidden px-3.5 sm:px-4 py-2 flex items-center gap-2">
+            <div class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#FFD60A] dot-bounce"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#FF2A85] dot-bounce"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#00F5D4] dot-bounce"></span>
+            </div>
+            <span class="font-mono-code text-[11px] text-slate-300">Scheme calculator chal raha hai...</span>
+          </div>
+
+          <!-- Quick Starter Chips (Snap Scrollable on Mobile) -->
+          <div class="px-3 py-2 bg-black/30 border-t border-white/10 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <span class="font-mono-code text-[10px] font-extrabold text-[#FFD60A] shrink-0">TRY:</span>
+            <button type="button" onclick="sendStage1Message('I have ₹0 budget and want to make my first ₹500 this week. What should I sell?')" class="btn-spring min-h-[34px] bg-[#1B1836] text-white shrink-0 text-[11px] px-2.5 py-1 rounded-lg font-semibold">
+              💡 ₹0 Budget Idea
+            </button>
+            <button type="button" onclick="sendStage1Message('💸 25 din mein paisa double ka asli formula batao!')" class="btn-spring min-h-[34px] bg-[#1B1836] text-[#FFD60A] shrink-0 text-[11px] px-2.5 py-1 rounded-lg font-semibold">
+              💸 25-Din ROI Math
+            </button>
+            <button type="button" onclick="sendStage1Message('Take me to Babu Bhaiya right now!')" class="btn-spring min-h-[34px] bg-[#1B1836] text-[#00F5D4] shrink-0 text-[11px] px-2.5 py-1 rounded-lg font-semibold">
+              👓 Meet Babu Bhaiya →
+            </button>
+          </div>
+
+          <!-- Input Bar -->
+          <form onsubmit="handleStage1Submit(event)" class="p-2.5 sm:p-3 bg-black/40 border-t border-white/15 flex gap-2">
+            <input id="s1-input" type="text" autocomplete="off" placeholder="Ask anything or pitch a hustle..." class="flex-1 min-w-0 bg-white/10 border border-white/15 focus:border-[#00F5D4] rounded-xl px-3 sm:px-3.5 py-2.5 text-base sm:text-sm font-medium text-white placeholder-slate-400 focus:outline-none">
+            <button id="s1-send-btn" type="submit" class="btn-spring min-h-[44px] bg-gradient-to-r from-[#FF2A85] to-[#8B5CF6] text-white px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm shrink-0">
+              Send →
+            </button>
+          </form>
+        </div>
+
+        <!-- Right 5 Cols on Tablet/Desktop: 1-Click Hustle Starters -->
+        <div class="md:col-span-5 glass-pop rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3.5 sm:space-y-4">
+          <div class="space-y-2.5 sm:space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-xs font-extrabold text-[#00F5D4] uppercase">⚡ 1-Click Zero-Capital Ideas</span>
+              <button type="button" onclick="openWheelModal()" class="btn-spring min-h-[34px] bg-[#FFD60A] text-[#090714] font-mono-code text-[10px] px-2.5 py-1 rounded-lg font-extrabold">
+                🎡 Spin Wheel
+              </button>
+            </div>
+            <p class="text-xs text-slate-300">Tap any micro-hustle below to pitch it to Laxmi Chit Fund Official:</p>
+
+            <div class="space-y-2 sm:space-y-2.5">
+              <button type="button" onclick="pickStarterIdea('30-Sec Gaming & Reel Hook Editing')" class="btn-spring min-h-[52px] bg-white/5 hover:bg-white/10 border border-white/10 p-3 rounded-xl text-left w-full flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-white truncate">🎬 30-Sec Reel & Shorts Hook Editing</div>
+                  <div class="text-[11px] text-slate-300 truncate">Edit high-retention clips for local creators (₹0 cost)</div>
+                </div>
+                <span class="font-mono-code text-[10px] font-extrabold text-[#090714] bg-[#00F5D4] px-2 py-1 rounded shrink-0">PITCH</span>
+              </button>
+
+              <button type="button" onclick="pickStarterIdea('Exam Cheat-Sheets & Last-Minute PDFs')" class="btn-spring min-h-[52px] bg-white/5 hover:bg-white/10 border border-white/10 p-3 rounded-xl text-left w-full flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-white truncate">📚 Exam Cheat-Sheets & Revision Packs</div>
+                  <div class="text-[11px] text-slate-300 truncate">Sell crisp formula & summary PDFs to juniors</div>
+                </div>
+                <span class="font-mono-code text-[10px] font-extrabold text-[#090714] bg-[#00F5D4] px-2 py-1 rounded shrink-0">PITCH</span>
+              </button>
+
+              <button type="button" onclick="pickStarterIdea('1-Page WhatsApp Booking Sites for Local Gyms')" class="btn-spring min-h-[52px] bg-white/5 hover:bg-white/10 border border-white/10 p-3 rounded-xl text-left w-full flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-white truncate">💻 1-Page Sites for Local Gyms & Tutors</div>
+                  <div class="text-[11px] text-slate-300 truncate">Build fast mobile booking pages in 24 hours</div>
+                </div>
+                <span class="font-mono-code text-[10px] font-extrabold text-[#090714] bg-[#00F5D4] px-2 py-1 rounded shrink-0">PITCH</span>
+              </button>
+
+              <button type="button" onclick="sendStage1Message('Bro I want to put ₹3,000 into fake crypto doubling and dropshipping to get rich in 25 days!')" class="btn-spring min-h-[52px] bg-[#FF2A85]/15 hover:bg-[#FF2A85]/25 border border-[#FF2A85]/40 p-3 rounded-xl text-left w-full flex items-center justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-[#FF85B3] truncate">🚨 Crypto / Dropshipping Shortcut Trap</div>
+                  <div class="text-[11px] text-slate-300 truncate">See how Laxmi Chit Fund roasts fake schemes</div>
+                </div>
+                <span class="font-mono-code text-[10px] font-extrabold text-white bg-[#FF2A85] px-2 py-1 rounded shrink-0">ROAST</span>
+              </button>
+            </div>
+          </div>
+
+          <button type="button" onclick="handoffToBabuBhaiya()" class="btn-spring min-h-[46px] bg-gradient-to-r from-[#00F5D4] to-[#10B981] text-[#090714] w-full py-3.5 rounded-xl font-bungee text-xs sm:text-sm">
+            PASS IDEA TO BABU BHAIYA →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- STAGE 02: BABU BHAIYA'S DESK (VIP-AWARE MENTOR)                   -->
+    <!-- ================================================================= -->
+    <section id="stage-2" class="hidden stage-enter space-y-4 sm:space-y-5">
+      
+      <!-- Top Mentor Banner -->
+      <div class="glass-pop rounded-2xl p-3.5 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
+        <div class="space-y-1 min-w-0">
+          <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            <span class="px-2 sm:px-2.5 py-0.5 rounded-lg bg-[#00F5D4] text-[#090714] font-mono-code text-[10px] sm:text-xs font-extrabold">STAGE 02 • BABU BHAIYA</span>
+            <span id="s2-topic-badge" class="font-mono-code text-[10px] sm:text-xs font-bold text-[#FFD60A] truncate">IDEA: EXPLORING ZERO-COST IDEAS</span>
+          </div>
+          <h2 id="s2-header-headline" class="font-anton text-lg sm:text-2xl text-white tracking-wide leading-snug">
+            SHARPEN YOUR PRICING WITH BABU BHAIYA — THEN UNLOCK HIS <span class="text-[#FFD60A]">₹39 VIP DM ARENA</span>!
+          </h2>
+        </div>
+
+        <div class="shrink-0 flex items-center gap-2.5 sm:gap-3 bg-white/5 border border-white/15 px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl">
+          <div class="text-xl sm:text-2xl">👓</div>
+          <div>
+            <div class="text-xs font-extrabold text-white">Babu Rao Ganpatrao Apte</div>
+            <div id="s2-sub-badge" class="font-mono-code text-[10px] text-[#00F5D4]">Comedy + Real Money Sense</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Chat + 7-Day Reality Blueprint -->
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+        
+        <!-- Left 7 Cols on Tablet/Desktop: Babu Bhaiya Chat -->
+        <div class="md:col-span-7 glass-pop rounded-2xl flex flex-col chat-shell overflow-hidden">
+          <div class="px-3.5 sm:px-4 py-2.5 sm:py-3 bg-gradient-to-r from-[#065F46]/90 to-[#1E1B4B]/90 border-b border-white/15 flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#00F5D4] text-[#090714] text-base sm:text-lg flex items-center justify-center shrink-0">
+                👓
+              </div>
+              <div class="min-w-0">
+                <div id="s2-chat-title" class="text-xs sm:text-sm font-extrabold text-white truncate">Babu Rao Ganpatrao Apte</div>
+                <div id="s2-chat-sub" class="font-mono-code text-[10px] text-[#00F5D4] truncate">● Live Mentor • Comedy + Real Money Sense</div>
+              </div>
+            </div>
+            <button type="button" onclick="resetStage2Chat()" class="btn-spring min-h-[36px] bg-white/10 text-white px-2.5 py-1 rounded-lg font-mono-code text-[10px] font-bold shrink-0">
+              ↻ Reset
+            </button>
+          </div>
+
+          <!-- Messages -->
+          <div id="s2-feed" class="flex-1 p-3 sm:p-4 overflow-y-auto space-y-3"></div>
+
+          <!-- Typing -->
+          <div id="s2-typing" class="hidden px-3.5 sm:px-4 py-2 flex items-center gap-2">
+            <div class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#00F5D4] dot-bounce"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#FFD60A] dot-bounce"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-[#FF2A85] dot-bounce"></span>
+            </div>
+            <span class="font-mono-code text-[11px] text-slate-300">Babu Bhaiya chashma thik kar raha hai...</span>
+          </div>
+
+          <!-- Reaction Bar -->
+          <div class="px-3 py-2 bg-black/30 border-t border-white/10 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+            <span class="font-mono-code text-[10px] font-extrabold text-slate-300 shrink-0">REACT:</span>
+            <button type="button" onclick="sendStage2Message('🙏 Maaf karo Babu Bhaiya! Ab batao pehla paying customer kaise close karun?')" class="btn-spring min-h-[34px] bg-[#1B1836] text-white shrink-0 text-[11px] px-2.5 py-1 rounded-lg font-semibold">
+              🙏 Maaf Karo Babu
+            </button>
+            <button type="button" onclick="sendStage2Message('🔥 Challenge accepted! ₹499 mein 3 samples bech ke dikhaunga.')" class="btn-spring min-h-[34px] bg-[#1B1836] text-white shrink-0 text-[11px] px-2.5 py-1 rounded-lg font-semibold">
+              🔥 Challenge Accepted
+            </button>
+            <button type="button" id="s2-vip-chip-btn" onclick="handleDmArenaAccess()" class="btn-spring min-h-[34px] bg-[#FFD60A] text-[#090714] shrink-0 text-[11px] px-2.5 py-1 rounded-lg font-extrabold">
+              🚪 Open ₹39 VIP Room
+            </button>
+          </div>
+
+          <!-- Input -->
+          <form onsubmit="handleStage2Submit(event)" class="p-2.5 sm:p-3 bg-black/40 border-t border-white/15 flex gap-2">
+            <input id="s2-input" type="text" autocomplete="off" placeholder="Answer Babu Bhaiya or ask about pricing..." class="flex-1 min-w-0 bg-white/10 border border-white/15 focus:border-[#00F5D4] rounded-xl px-3 sm:px-3.5 py-2.5 text-base sm:text-sm font-medium text-white placeholder-slate-400 focus:outline-none">
+            <button id="s2-send-btn" type="submit" class="btn-spring min-h-[44px] bg-gradient-to-r from-[#00F5D4] to-[#10B981] text-[#090714] px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm shrink-0">
+              Reply →
+            </button>
+          </form>
+        </div>
+
+        <!-- Right 5 Cols on Tablet/Desktop: 7-Day Reality Blueprint -->
+        <div class="md:col-span-5 glass-pop rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3.5 sm:space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono-code text-xs font-extrabold text-[#FF85B3] uppercase">🎯 7-DAY REALITY BLUEPRINT</span>
+              <button type="button" id="refresh-bp-btn" onclick="generateCustomBlueprint()" class="btn-spring min-h-[34px] bg-[#FFD60A] text-[#090714] px-2.5 py-1 rounded-lg font-mono-code text-[10px] font-extrabold shrink-0">
+                ⚡ Refresh
+              </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-[#064E3B]/50 border border-[#10B981]/40 p-2 sm:p-2.5 rounded-xl">
+                <div class="font-mono-code text-[9px] font-bold text-[#6EE7B7]">COST</div>
+                <div id="bp-cost" class="font-anton text-sm sm:text-lg text-white mt-0.5">₹0</div>
+              </div>
+              <div class="bg-[#1E3A8A]/50 border border-[#3B82F6]/40 p-2 sm:p-2.5 rounded-xl">
+                <div class="font-mono-code text-[9px] font-bold text-[#93C5FD]">FIRST ₹</div>
+                <div id="bp-time" class="font-anton text-sm sm:text-lg text-white mt-0.5">3–5 DAYS</div>
+              </div>
+              <div class="bg-[#78350F]/50 border border-[#F59E0B]/40 p-2 sm:p-2.5 rounded-xl">
+                <div class="font-mono-code text-[9px] font-bold text-[#FCD34D]">STARTER</div>
+                <div id="bp-price" class="font-anton text-sm sm:text-lg text-[#FFD60A] mt-0.5">₹499</div>
+              </div>
+            </div>
+
+            <div id="bp-steps-container" class="space-y-2"></div>
+
+            <div class="p-3 rounded-xl bg-[#FF2A85]/15 border border-[#FF2A85]/40 space-y-1">
+              <div class="font-mono-code text-[10px] font-extrabold text-[#FF85B3]">🔴 HARD KILL RULE (KHEL KHATAM)</div>
+              <p id="bp-kill-rule" class="text-xs text-slate-200 leading-relaxed">
+                If 15 real prospects see your 15-sec sample and 0 reply with curiosity, change your offer immediately!
+              </p>
+            </div>
+          </div>
+
+          <button type="button" id="s2-bottom-arena-btn" onclick="handleDmArenaAccess()" class="btn-spring min-h-[46px] bg-gradient-to-r from-[#FF2A85] to-[#8B5CF6] text-white w-full py-3.5 rounded-xl font-bungee text-xs sm:text-sm">
+            🔒 ENTER ₹39 VIP DM ARENA →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- STAGE 03: TOUGH CUSTOMER DM ARENA (STRICTLY VIP-ONLY)             -->
+    <!-- ================================================================= -->
+    <section id="stage-3" class="hidden stage-enter space-y-4 sm:space-y-5">
+
+      <!-- FULL-PANEL VIP LOCK OVERLAY (SHOWN UNTIL ₹39 PAID) -->
+      <div id="dm-lock-overlay" class="glass-pop rounded-2xl p-5 sm:p-10 text-center space-y-4 sm:space-y-5 border border-[#FFD60A]/40">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#FF2A85]/20 border border-[#FF2A85]/50 text-[#FF85B3] font-mono-code text-[11px] sm:text-xs font-extrabold">
+          <span>🔒 VIP ARENA ONLY</span>
+          <span>•</span>
+          <span>₹39 PASS REQUIRED</span>
+        </div>
+
+        <div class="space-y-2 max-w-xl mx-auto">
+          <div class="text-4xl sm:text-5xl">🚪👓</div>
+          <h2 class="font-anton text-xl sm:text-4xl text-white tracking-wide leading-tight">
+            "BABU BHAIYA KA DARWAZA BAND HAI! DM ARENA SIRF <span class="text-[#FFD60A]">₹39 VIP MEMBERS</span> KE LIYE KHULA HAI."
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+            Unlock live sales battles against <strong>@delulu.bhaiya</strong>, <strong>@seen.zone.queen</strong>, and <strong>@free.sample.chacha</strong>, plus the <strong>Real Reply Decoder</strong> for your actual WhatsApp & Instagram leads!
+          </p>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 pt-1">
+          <button type="button" onclick="openVipModal()" class="btn-spring min-h-[46px] bg-gradient-to-r from-[#00F5D4] to-[#10B981] text-[#090714] w-full sm:w-auto px-7 py-3.5 rounded-xl font-bungee text-xs sm:text-sm">
+            PAY ₹39 & UNLOCK VIP →
+          </button>
+          <button type="button" onclick="goStage(2)" class="btn-spring min-h-[46px] bg-white/10 text-white w-full sm:w-auto px-5 py-3.5 rounded-xl font-mono-code text-xs font-bold">
+            ← Back to Babu Bhaiya (Free)
+          </button>
+        </div>
+      </div>
+
+      <!-- UNLOCKED VIP DM ARENA CONTENT -->
+      <div id="dm-unlocked-wrapper" class="hidden space-y-4 sm:space-y-5">
+        <!-- 3 Stubborn Buyer Personas (Horizontal Snap Strip on Mobile, 3-Col Grid on Tablet/Desktop) -->
+        <div class="flex sm:grid sm:grid-cols-3 gap-2.5 sm:gap-3 overflow-x-auto no-scrollbar snap-x snap-mandatory">
+          <button type="button" id="buyer-card-delulu" onclick="selectBuyer('delulu')" class="snap-start shrink-0 w-[250px] sm:w-auto btn-spring bg-gradient-to-r from-[#065F46] to-[#1E1B4B] border border-[#00F5D4] p-3 sm:p-3.5 rounded-2xl text-left flex items-center gap-2.5 sm:gap-3">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#00F5D4] text-[#090714] font-bungee text-xs flex items-center justify-center shrink-0">DB</div>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-extrabold text-white truncate">@delulu.bhaiya</div>
+              <div class="font-mono-code text-[10px] text-[#00F5D4] truncate">1% Mindset Crypto Bro</div>
+            </div>
+          </button>
+
+          <button type="button" id="buyer-card-ghoster" onclick="selectBuyer('ghoster')" class="snap-start shrink-0 w-[250px] sm:w-auto btn-spring bg-white/5 hover:bg-white/10 border border-white/15 p-3 sm:p-3.5 rounded-2xl text-left flex items-center gap-2.5 sm:gap-3">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#6366F1] text-white font-bungee text-xs flex items-center justify-center shrink-0">SQ</div>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-extrabold text-white truncate">@seen.zone.queen</div>
+              <div class="font-mono-code text-[10px] text-slate-300 truncate">Ghosts after asking price</div>
+            </div>
+          </button>
+
+          <button type="button" id="buyer-card-haggler" onclick="selectBuyer('haggler')" class="snap-start shrink-0 w-[250px] sm:w-auto btn-spring bg-white/5 hover:bg-white/10 border border-white/15 p-3 sm:p-3.5 rounded-2xl text-left flex items-center gap-2.5 sm:gap-3">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-[#FF2A85] text-white font-bungee text-xs flex items-center justify-center shrink-0">FC</div>
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-extrabold text-white truncate">@free.sample.chacha</div>
+              <div class="font-mono-code text-[10px] text-slate-300 truncate">Wants free work for shoutout</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- DM Chat + Live Coach Tip & Real Reply Decoder -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5">
+          
+          <!-- Left 7 Cols on Tablet/Desktop: Live DM Chat -->
+          <div class="md:col-span-7 glass-pop rounded-2xl flex flex-col chat-shell overflow-hidden">
+            <div class="px-3.5 sm:px-4 py-2.5 sm:py-3 bg-white/5 border-b border-white/15 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div id="arena-avatar" class="w-9 h-9 rounded-xl bg-[#00F5D4] text-[#090714] font-bungee text-xs flex items-center justify-center shrink-0">DB</div>
+                <div class="min-w-0">
+                  <div id="arena-name" class="text-xs sm:text-sm font-extrabold text-white truncate">@delulu.bhaiya</div>
+                  <div id="arena-desc" class="font-mono-code text-[10px] text-slate-300 truncate">1% Mindset Crypto Bro • Hates boring pitches</div>
+                </div>
+              </div>
+              <button type="button" onclick="resetArenaChat()" class="btn-spring min-h-[36px] bg-white/10 text-white px-2.5 py-1 rounded-lg font-mono-code text-[11px] font-bold shrink-0">
+                ↻ Reset
+              </button>
+            </div>
+
+            <!-- Buyer Interest Bar -->
+            <div class="px-3.5 sm:px-4 py-2 bg-black/30 border-b border-white/10 flex items-center gap-2.5 sm:gap-3">
+              <span class="font-mono-code text-[10px] font-extrabold text-slate-300 shrink-0">INTEREST:</span>
+              <div class="flex-1 h-2.5 bg-white/10 rounded-full overflow-hidden">
+                <div id="interest-fill" class="h-full bg-[#FFD60A] transition-all duration-300" style="width: 35%"></div>
+              </div>
+              <span id="interest-label" class="font-mono-code text-xs font-extrabold text-[#FFD60A]">35%</span>
+            </div>
+
+            <!-- Feed -->
+            <div id="arena-feed" class="flex-1 p-3 sm:p-4 overflow-y-auto space-y-3"></div>
+
+            <!-- Typing -->
+            <div id="arena-typing" class="hidden px-3.5 sm:px-4 py-2 flex items-center gap-2">
+              <div class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-white/10 border border-white/15">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#00F5D4] dot-bounce"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#FFD60A] dot-bounce"></span>
+                <span class="w-1.5 h-1.5 rounded-full bg-[#FF2A85] dot-bounce"></span>
+              </div>
+              <span class="font-mono-code text-[11px] text-slate-300">Typing DM reply...</span>
+            </div>
+
+            <!-- Quick Pitch Chips -->
+            <div class="px-3 py-2 bg-black/30 border-t border-white/10 flex items-center gap-2 overflow-x-auto no-scrollbar">
+              <span class="font-mono-code text-[10px] font-extrabold text-[#00F5D4] shrink-0">TRY:</span>
+              <button type="button" onclick="fillArenaPitch('good')" class="btn-spring min-h-[34px] bg-[#064E3B] text-[#6EE7B7] shrink-0 text-[11px] px-2.5 py-1 rounded-lg font-semibold">
+                "Hey! Made a 15-sec sample for you—dekhoge? ₹499 starter test."
+              </button>
+              <button type="button" onclick="fillArenaPitch('bad')" class="btn-spring min-h-[34px] bg-[#831843]/60 text-[#FBCFE8] shrink-0 text-[11px] px-2.5 py-1 rounded-lg font-semibold">
+                "Dear Sir, greetings! We offer premium..."
+              </button>
+            </div>
+
+            <!-- Input -->
+            <form onsubmit="handleArenaSubmit(event)" class="p-2.5 sm:p-3 bg-black/40 border-t border-white/15 flex gap-2">
+              <input id="arena-input" type="text" autocomplete="off" placeholder="Pitch or close the deal (85% to win)..." class="flex-1 min-w-0 bg-white/10 border border-white/15 focus:border-[#00F5D4] rounded-xl px-3 sm:px-3.5 py-2.5 text-base sm:text-sm font-medium text-white placeholder-slate-400 focus:outline-none">
+              <button id="arena-send-btn" type="submit" class="btn-spring min-h-[44px] bg-gradient-to-r from-[#00F5D4] to-[#10B981] text-[#090714] px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm shrink-0">
+                Send →
+              </button>
+            </form>
+          </div>
+
+          <!-- Right 5 Cols on Tablet/Desktop: Live Coach Tip + Real Reply Decoder -->
+          <div class="md:col-span-5 space-y-4">
+            <div class="glass-pop rounded-2xl p-4 sm:p-5 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-code text-xs font-extrabold text-[#38BDF8]">🧠 LIVE COACH TIP</span>
+                <span id="arena-delta-pill" class="hidden font-mono-code text-[11px] font-extrabold px-2 py-0.5 rounded"></span>
+              </div>
+              <p id="arena-coach-text" class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                Keep it under 20 words, sound like a normal human texting, offer a free 15s sample, and hold your ₹499 price!
+              </p>
+            </div>
+
+            <!-- Real Reply Decoder -->
+            <div class="glass-pop rounded-2xl p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <span class="font-mono-code text-xs font-extrabold text-[#FFD60A]">🔍 REAL REPLY DECODER</span>
+                <span class="font-mono-code text-[9px] font-bold text-slate-400">WHATSAPP / IG DM</span>
+              </div>
+              <textarea id="decoder-input" rows="2" placeholder='Paste a real reply like "Let me ask my partner and get back to you"...' class="w-full p-3 rounded-xl bg-white/10 border border-white/15 focus:border-[#FFD60A] text-base sm:text-xs text-white placeholder-slate-400 focus:outline-none"></textarea>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <button id="decoder-btn" type="button" onclick="runReplyDecoder()" class="btn-spring min-h-[42px] bg-gradient-to-r from-[#FF2A85] to-[#8B5CF6] text-white flex-1 py-2.5 rounded-xl font-extrabold text-xs">
+                  Decode & Write Comeback →
+                </button>
+                <button type="button" onclick="goStage(4)" class="btn-spring min-h-[42px] bg-white/10 text-white px-3.5 py-2.5 rounded-xl font-mono-code text-xs font-bold">
+                  Crisis Lab →
+                </button>
+              </div>
+              <div id="decoder-output" class="hidden p-3 rounded-xl bg-black/40 border border-white/15 text-xs text-slate-100 leading-relaxed whitespace-pre-line stage-enter"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================= -->
+    <!-- STAGE 04: STARTUP CRISIS LAB                                      -->
+    <!-- ================================================================= -->
+    <section id="stage-4" class="hidden stage-enter">
+      <div class="glass-pop rounded-2xl p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+          <div>
+            <span class="font-mono-code text-xs font-extrabold text-[#FF85B3]">STAGE 04 • STARTUP CRISIS LAB</span>
+            <h2 class="text-base sm:text-xl font-extrabold text-white mt-0.5">
+              Handle real-world founder crises—Babu Bhaiya grades your reply!
+            </h2>
+          </div>
+          <div class="grid grid-cols-3 sm:flex gap-1.5">
+            <button type="button" onclick="selectCrisis(0)" id="crisis-btn-0" class="btn-spring min-h-[38px] bg-gradient-to-r from-[#FF2A85] to-[#8B5CF6] text-white px-3 py-1.5 rounded-xl font-mono-code text-xs font-extrabold">Crisis #1</button>
+            <button type="button" onclick="selectCrisis(1)" id="crisis-btn-1" class="btn-spring min-h-[38px] bg-white/10 text-slate-200 px-3 py-1.5 rounded-xl font-mono-code text-xs font-bold">Crisis #2</button>
+            <button type="button" onclick="selectCrisis(2)" id="crisis-btn-2" class="btn-spring min-h-[38px] bg-white/10 text-slate-200 px-3 py-1.5 rounded-xl font-mono-code text-xs font-bold">Crisis #3</button>
+          </div>
+        </div>
+
+        <div class="p-3.5 sm:p-4 rounded-xl bg-black/40 border border-white/15 space-y-1.5">
+          <div id="crisis-tag" class="font-mono-code text-[11px] font-extrabold text-[#FFD60A]">CRISIS #1 • 11:30 PM HAGGLER</div>
+          <p id="crisis-scenario" class="text-xs sm:text-base font-bold text-white leading-relaxed">
+            "Bhai ₹499 bahut zyada hai, mere cousin ka dost ₹80 mein bana dega. ₹100 mein karna hai toh abhi bata warna rehne de."
+          </p>
+        </div>
+
+        <form onsubmit="handleCrisisSubmit(event)" class="flex flex-col sm:flex-row gap-2.5">
+          <input id="crisis-input" type="text" autocomplete="off" placeholder="Write your exact reply to this client..." class="flex-1 min-w-0 bg-white/10 border border-white/15 focus:border-[#00F5D4] rounded-xl px-3.5 sm:px-4 py-3 text-base sm:text-sm font-medium text-white placeholder-slate-400 focus:outline-none">
+          <button id="crisis-grade-btn" type="submit" class="btn-spring min-h-[46px] bg-gradient-to-r from-[#00F5D4] to-[#10B981] text-[#090714] px-5 py-3 rounded-xl font-extrabold text-xs sm:text-sm shrink-0">
+            Grade My Reply ★
+          </button>
+        </form>
+
+        <div id="crisis-verdict-box" class="hidden p-3.5 sm:p-4 rounded-xl bg-gradient-to-r from-[#1E1B4B] to-[#312E81] border border-[#00F5D4]/40 space-y-1.5 stage-enter">
+          <div class="flex items-center justify-between">
+            <span class="font-mono-code text-xs font-extrabold text-[#FFD60A]">👓 BABU BHAIYA'S VERDICT</span>
+            <span id="crisis-score-badge" class="font-mono-code text-xs font-extrabold px-2.5 py-0.5 rounded bg-[#00F5D4] text-[#090714]">9/10</span>
+          </div>
+          <p id="crisis-verdict-text" class="text-xs sm:text-sm text-slate-100 leading-relaxed"></p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 1: ₹39 VIP PASS PAYWALL + ESCALATING KANJOOS ROASTS           -->
+  <!-- =================================================================== -->
+  <div id="vip-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="glass-pop rounded-2xl max-w-lg w-full p-4 sm:p-6 border border-[#FFD60A]/50 text-center space-y-3.5 sm:space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <span class="px-2.5 sm:px-3 py-1 rounded-lg bg-[#FF2A85] text-white font-mono-code text-[10px] sm:text-[11px] font-extrabold">
+          🔒 BABU BHAIYA VIP ROOM
+        </span>
+        <button type="button" onclick="closeVipModal()" class="w-9 h-9 rounded-lg bg-white/10 text-white font-mono-code font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-2">
+        <div class="text-4xl sm:text-5xl">🚪👓</div>
+        <h3 class="font-anton text-xl sm:text-3xl text-white tracking-wide leading-tight">
+          "₹39 BHAR WARNA BABU BHAIYA KA <span class="text-[#FFD60A]">DARWAZA BAND</span>!"
+        </h3>
+        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Unlock the <strong>Tough Customer DM Arena</strong> (<em>@delulu.bhaiya</em>, <em>@seen.zone.queen</em>, <em>@free.sample.chacha</em>), the <strong>Real Reply Decoder</strong>, and Babu Bhaiya's <strong>VIP Seth Partner Mode</strong>!
+        </p>
+      </div>
+
+      <!-- Escalating Kanjoos Roast Alert -->
+      <div id="kanjoos-roast-box" class="hidden bg-[#FF2A85]/15 border border-[#FF2A85] rounded-xl p-3 sm:p-3.5 text-left space-y-1">
+        <div class="font-mono-code text-[10px] font-extrabold text-[#FF85B3]">KANJOOS ROAST #<span id="kanjoos-count-num">1</span></div>
+        <p id="kanjoos-roast-text" class="text-xs sm:text-sm font-bold text-white"></p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-2.5 sm:gap-3 pt-1">
+        <button type="button" onclick="unlockVipPass()" class="btn-spring min-h-[46px] bg-gradient-to-r from-[#00F5D4] to-[#10B981] text-[#090714] w-full sm:w-auto px-6 py-3.5 rounded-xl font-bungee text-xs sm:text-sm">
+          PAY ₹39 & UNLOCK VIP →
+        </button>
+        <button type="button" onclick="triggerKanjoosRoast()" class="btn-spring min-h-[46px] bg-white/10 text-slate-200 w-full sm:w-auto px-5 py-3.5 rounded-xl font-mono-code text-xs font-extrabold">
+          Nahi dena ₹39 😒
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 2: SPIN THE JUGAAD WHEEL                                      -->
+  <!-- =================================================================== -->
+  <div id="wheel-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="glass-pop rounded-2xl max-w-md w-full p-4 sm:p-6 text-center space-y-3.5 sm:space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <span class="font-mono-code text-xs font-extrabold bg-[#FFD60A] text-[#090714] px-2.5 py-1 rounded">🎡 SPIN THE JUGAAD WHEEL</span>
+        <button type="button" onclick="closeWheelModal()" class="w-9 h-9 rounded-lg bg-white/10 text-white font-mono-code font-bold cursor-pointer">✕</button>
+      </div>
+
+      <p class="text-xs text-slate-300">Spin for a zero-capital micro-hustle + instant +40 Hustle XP!</p>
+
+      <div class="relative w-56 h-56 sm:w-64 sm:h-64 mx-auto flex items-center justify-center">
+        <div class="absolute -top-3 z-20 text-2xl">🔻</div>
+        <canvas id="wheel-canvas" width="256" height="256" class="w-full h-full rounded-full border-4 border-[#FFD60A] shadow-xl"></canvas>
+      </div>
+
+      <div id="wheel-result-panel" class="hidden p-3 rounded-xl bg-white/10 border border-[#00F5D4]/40 space-y-2 stage-enter">
+        <div class="font-mono-code text-[10px] font-extrabold text-[#00F5D4]">WHEEL PICKED (+40 XP):</div>
+        <div id="wheel-picked-text" class="font-anton text-base sm:text-lg text-white"></div>
+        <button type="button" onclick="useWheelIdea()" class="btn-spring min-h-[42px] bg-gradient-to-r from-[#00F5D4] to-[#10B981] text-[#090714] w-full py-2.5 rounded-xl font-extrabold text-xs">
+          Pitch This Idea Now →
+        </button>
+      </div>
+
+      <button type="button" id="wheel-spin-btn" onclick="spinWheel()" class="btn-spring min-h-[46px] bg-gradient-to-r from-[#FFD60A] to-[#F59E0B] text-[#090714] w-full py-3.5 rounded-xl font-bungee text-xs sm:text-sm">
+        SPIN THE WHEEL 🎲
+      </button>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- MODAL 3: FRIEND SCORECARD (★ RATE IDEA)                             -->
+  <!-- =================================================================== -->
+  <div id="rate-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-3 sm:p-4 overflow-y-auto">
+    <div class="glass-pop rounded-2xl max-w-md w-full p-4 sm:p-6 space-y-3.5 sm:space-y-4 my-auto">
+      <div class="flex items-center justify-between">
+        <span class="font-mono-code text-xs font-extrabold bg-[#FFD60A] text-[#090714] px-2.5 py-1 rounded">★ FRIEND SCORECARD</span>
+        <button type="button" onclick="closeRateModal()" class="w-9 h-9 rounded-lg bg-white/10 text-white font-mono-code font-bold cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-1">
+        <h3 class="font-anton text-lg sm:text-xl text-white tracking-wide">RATE "25 DIN MEIN PAISA DOUBLE"</h3>
+        <p class="text-xs text-slate-300">How fun & useful is this hustle simulator? Drop a rating out of 10!</p>
+      </div>
+
+      <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+        <button type="button" onclick="setScorecardRating(6)" class="rate-num-btn btn-spring min-h-[40px] bg-white/10 text-white py-2 rounded-xl font-mono-code text-xs font-extrabold">6/10</button>
+        <button type="button" onclick="setScorecardRating(7)" class="rate-num-btn btn-spring min-h-[40px] bg-white/10 text-white py-2 rounded-xl font-mono-code text-xs font-extrabold">7/10</button>
+        <button type="button" onclick="setScorecardRating(8)" class="rate-num-btn btn-spring min-h-[40px] bg-white/10 text-white py-2 rounded-xl font-mono-code text-xs font-extrabold">8/10</button>
+        <button type="button" onclick="setScorecardRating(9)" class="rate-num-btn btn-spring min-h-[40px] bg-white/10 text-white py-2 rounded-xl font-mono-code text-xs font-extrabold">9/10</button>
+        <button type="button" onclick="setScorecardRating(10)" class="rate-num-btn btn-spring min-h-[40px] bg-[#FFD60A] text-[#090714] py-2 rounded-xl font-mono-code text-xs font-extrabold">10/10</button>
+      </div>
+
+      <input id="rate-comment" type="text" placeholder="One-line review (e.g., Babu Bhaiya roasted my kanjoosi!)..." class="w-full bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 text-base sm:text-xs text-white placeholder-slate-400 focus:outline-none">
+
+      <div class="flex gap-2">
+        <button type="button" onclick="copyScorecardSummary()" class="btn-spring min-h-[44px] bg-gradient-to-r from-[#00F5D4] to-[#10B981] text-[#090714] flex-1 py-3 rounded-xl font-extrabold text-xs">
+          Copy Scorecard to Share 📋
+        </button>
+      </div>
+      <div id="rate-copied-msg" class="hidden text-center font-mono-code text-[11px] font-bold text-[#00F5D4]">
+        ✅ Copied! Paste in WhatsApp group!
+      </div>
+    </div>
+  </div>
+
+  <!-- =================================================================== -->
+  <!-- JAVASCRIPT ENGINE                                                   -->
+  <!-- =================================================================== -->
+  <script>
+    // -----------------------------
+    // 1. SYNTHESIZED WEB AUDIO FX
+    // -----------------------------
+    let audioCtx = null;
+    let soundOn = true;
+
+    function playFx(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (!audioCtx) return;
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(190, now + 0.05);
+          gain.gain.setValueAtTime(0.08, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+          osc.start(now);
+          osc.stop(now + 0.05);
+        } else if (type === 'coin') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(880, now);
+          osc.frequency.setValueAtTime(1320, now + 0.07);
+          gain.gain.setValueAtTime(0.1, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (type === 'buzzer') {
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(150, now);
+          osc.frequency.linearRampToValueAtTime(88, now + 0.22);
+          gain.gain.setValueAtTime(0.09, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.22);
+          osc.start(now);
+          osc.stop(now + 0.22);
+        } else if (type === 'tick') {
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(760, now);
+          gain.gain.setValueAtTime(0.035, now);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.03);
+          osc.start(now);
+          osc.stop(now + 0.03);
+        }
+      } catch (e) {}
+    }
+
+    function toggleSound() {
+      soundOn = !soundOn;
+      document.getElementById('sound-btn').textContent = soundOn ? '🔊' : '🔇';
+      if (soundOn) playFx('click');
+    }
+
+    // -----------------------------
+    // 2. APPLICATION STATE & DATA
+    // -----------------------------
+    const state = {
+      lang: 'hinglish',
+      stage: 1,
+      xp: 100,
+      streak: 1,
+      vipUnlocked: false,
+      activeIdea: 'Exploring Zero-Cost Ideas',
+      kanjoosCount: 0,
+      s2Turns: 0,
+      s2PromoInjected: false,
+      buyerKey: 'delulu',
+      interest: 35,
+      crisisIdx: 0,
+      wheelAngle: 0,
+      wheelSpinning: false,
+      wheelPicked: '',
+      scoreRating: 10,
+      guideExpanded: true,
+      s1History: [],
+      s2History: [],
+      arenaHistory: []
+    };
+
+    const kanjoosRoasts = {
+      hinglish: [
+        'Arre kanjoos! ₹39 mein toh aajkal ek plate veg momos bhi nahi aate—aur tu yahan DM Arena mein asli buyers se ladne mein sharma raha hai?!',
+        'Utha le re baba! Apne dhandhe pe ₹39 kharch nahi kar sakta, aur sapne dekh raha hai 25 din mein paisa double karne ke?!',
+        'Dekh dhondu, tera dost ₹39 ki cold drink peeke bhool jaata hai. Ek baar ₹39 bhar ke andar aa, @seen.zone.queen se ₹499 nikalwana sikha dunga!',
+        'Khel khatam hai bhai tera! ₹39 bacha ke kaunsa Taj Mahal khareed lega? Bina ₹39 ke DM Arena ka darwaza nahi khulega!',
+        'Main jhukega nahi re baba! Babu Bhaiya ka rule pakka hai—DM Arena aur Real Reply Decoder sirf ₹39 VIP members ke liye hi khulega!'
+      ],
+      english: [
+        'Bro really?! ₹39 is cheaper than a single street snack—and you are hesitating to unlock the Tough Customer DM Arena?!',
+        'Utha le re baba! You want to double your money in 25 days without investing ₹39 in real customer battle training?!',
+        'Your friends spend more than ₹39 on chips every evening. Pay ₹39 once and learn how to close @delulu.bhaiya for ₹499!',
+        'Game over! What palace are you going to buy by saving ₹39? Babu Bhaiya’s DM Arena stays strictly locked until ₹39 is paid!',
+        'No free backdoors here, dhondu! The DM Arena and Real Reply Decoder open strictly for paid ₹39 VIP members!'
+      ]
+    };
+
+    const wheelSlices = [
+      { label: 'Reel Editing', full: '30-Sec Gaming & Reel Hook Editing', color: '#FFD60A', text: '#090714' },
+      { label: 'Exam PDFs', full: 'Exam Cheat-Sheets & Last-Minute PDFs', color: '#00F5D4', text: '#090714' },
+      { label: 'Local Sites', full: '1-Page WhatsApp Booking Sites for Local Gyms', color: '#6366F1', text: '#FFFFFF' },
+      { label: 'Thumbnails', full: 'High-CTR YouTube Thumbnail Redesigns', color: '#FF2A85', text: '#FFFFFF' },
+      { label: 'Tuition Flyers', full: 'Admission Posters & WhatsApp Flyers for Coaching', color: '#F59E0B', text: '#090714' },
+      { label: 'IG Bio Audit', full: 'Instagram Bio & Highlight Makeover for Creators', color: '#8B5CF6', text: '#FFFFFF' }
+    ];
+
+    const buyers = {
+      delulu: {
+        name: '@delulu.bhaiya',
+        avatar: 'DB',
+        badgeClass: 'bg-[#00F5D4] text-[#090714]',
+        desc: '1% Mindset Crypto Bro • Hates boring pitches',
+        opener: 'Bro i literally just watched a podcast on AI 💀 why would I pay u when ChatGPT is free right now??',
+        personaPrompt: 'You are @delulu.bhaiya, a skeptical Indian hustle/crypto bro who thinks free AI tools make everything free. Keep replies 1-2 punchy sentences. If the user sends a short human message offering a 15-sec sample or real outcome while holding their ₹499 price, respect them (+20 to +30 interest). If they send formal corporate copy-paste text or drop their price cheaply, roast them (-15 interest).'
+      },
+      ghoster: {
+        name: '@seen.zone.queen',
+        avatar: 'SQ',
+        badgeClass: 'bg-[#6366F1] text-white',
+        desc: 'Ghosts after asking price • 3-word replies',
+        opener: 'price? make it fast.',
+        personaPrompt: 'You are @seen.zone.queen, a busy Instagram creator who replies in 2 to 6 lowercase words max and ghosts long paragraphs. If the user replies in under 15 punchy words with a free sample hook before dropping ₹499, get intrigued (+25 to +30 interest). If they send a long paragraph, reply "aint reading allat 💀" (-20 interest).'
+      },
+      haggler: {
+        name: '@free.sample.chacha',
+        avatar: 'FC',
+        badgeClass: 'bg-[#FF2A85] text-white',
+        desc: 'Wants free work for "shoutout"',
+        opener: 'Arre apna hi bhai hai tu! Pehle free mein 3 samples bana de, achha laga toh story pe shoutout de dunga.',
+        personaPrompt: 'You are @free.sample.chacha, a classic desi bargainer asking for free work in exchange for a "shoutout". If the user politely declines free full work while offering a tiny 10-second watermarked preview at ₹499, warm up (+20 to +30 interest). If they agree to work completely free, lose respect (-15 interest).'
+      }
+    };
+
+    const crises = [
+      {
+        tag: 'CRISIS #1 • 11:30 PM HAGGLER',
+        scenario: '"Bhai ₹499 bahut zyada hai, mere cousin ka dost ₹80 mein bana dega. ₹100 mein karna hai toh abhi bata warna rehne de."'
+      },
+      {
+        tag: 'CRISIS #2 • FREE SHOUTOUT TRAP',
+        scenario: '"Bro I have 4,200 followers! Make 5 reels for me completely free—if they blow up, I’ll tag you in my story!"'
+      },
+      {
+        tag: 'CRISIS #3 • URGENT DEADLINE PANIC',
+        scenario: '"Client paid ₹499 advance for tonight’s event poster, and your editing app just crashed 90 minutes before the deadline!"'
+      }
+    ];
+
+    // -----------------------------
+    // 3. NETLIFY SERVERLESS GEMINI CLIENT WITH EXPONENTIAL BACKOFF
+    // -----------------------------
+    async function fetchWithBackoff(url, options, maxRetries = 3) {
+      let delay = 1000;
+      for (let attempt = 0; attempt <= maxRetries; attempt++) {
+        try {
+          const response = await fetch(url, options);
+          if (response.ok) return response;
+          if (response.status === 429 || response.status >= 500) {
+            if (attempt < maxRetries) {
+              await new Promise(r => setTimeout(r, delay));
+              delay *= 2;
+              continue;
+            }
+          }
+          return response;
+        } catch (err) {
+          if (attempt < maxRetries) {
+            await new Promise(r => setTimeout(r, delay));
+            delay *= 2;
+            continue;
+          }
+          throw err;
+        }
+      }
+    }
+
+    async function callGeminiText(systemInstruction, historyArray, userText, fallbackText) {
+      const apiUrl = '/.netlify/functions/chat';
+      const recent = Array.isArray(historyArray) ? historyArray.slice(-10) : [];
+      const contents = recent.length && recent[recent.length - 1]?.role === 'user'
+        ? recent
+        : [...recent, { role: 'user', parts: [{ text: userText }] }];
+
+      const payload = {
+        contents,
+        systemInstruction: { parts: [{ text: systemInstruction }] }
+      };
+
+      try {
+        const response = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const rawText = await response.text();
+        let result = {};
+        try { result = JSON.parse(rawText); } catch (e) {}
+
+        if (!response.ok) {
+          return `⚠️ Error (${response.status}): ${result?.error || rawText.slice(0, 140)}`;
+        }
+        const text = result?.candidates?.[0]?.content?.parts?.[0]?.text || result?.reply || result?.text;
+        if (text && text.trim()) return text.trim();
+        return fallbackText || `⚠️ Empty reply: ${rawText.slice(0, 140)}`;
+      } catch (e) {
+        return `⚠️ Network Error: ${e.message}`;
+      }
+    }
+
+    async function callGeminiJson(systemInstruction, userPrompt, responseSchema, fallbackObj) {
+      const apiUrl = '/.netlify/functions/chat';
+
+      const payload = {
+        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+        systemInstruction: { parts: [{ text: systemInstruction }] },
+        generationConfig: {
+          responseMimeType: 'application/json',
+          responseSchema
+        }
+      };
+
+      try {
+        const response = await fetchWithBackoff(apiUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        if (response && response.ok) {
+          const result = await response.json();
+          const raw = result?.candidates?.[0]?.content?.parts?.[0]?.text || result?.reply || result?.text;
+          if (raw) {
+            const cleaned = raw.replace(/^```json\s*/i, '').replace(/```\s*$/, '').trim();
+            return JSON.parse(cleaned);
+          }
+        }
+      } catch (e) {}
+
+      return fallbackObj;
+    }
+
+    // -----------------------------
+    // 4. UI HELPERS & EFFECTS
+    // -----------------------------
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function toggleGuideBody() {
+      playFx('click');
+      state.guideExpanded = !state.guideExpanded;
+      const grid = document.getElementById('guide-steps-grid');
+      const btn = document.getElementById('guide-toggle-btn');
+      if (grid) grid.classList.toggle('hidden', !state.guideExpanded);
+      if (btn) btn.textContent = state.guideExpanded ? '▴ Hide' : '▾ Steps';
+    }
+
+    function addXP(pts) {
+      state.xp += pts;
+      state.streak += 1;
+      document.getElementById('hud-xp').textContent = state.xp;
+      document.getElementById('hud-streak').textContent = state.streak;
+    }
+
+    function setMood(moodText) {
+      document.getElementById('hud-mood').textContent = moodText;
+    }
+
+    function setIdea(text) {
+      state.activeIdea = text;
+      const trimmed = text.length > 32 ? text.slice(0, 32) + '...' : text;
+      document.getElementById('hud-idea-label').textContent = trimmed;
+      const badge = document.getElementById('s2-topic-badge');
+      if (badge) badge.textContent = `IDEA: ${trimmed.toUpperCase()}`;
+    }
+
+    function showSticker(label) {
+      const layer = document.getElementById('sticker-toast-layer');
+      if (!layer) return;
+      const el = document.createElement('div');
+      el.className = 'sticker-pop px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-xl bg-gradient-to-r from-[#FFD60A] to-[#F59E0B] text-[#090714] border-2 border-[#090714] shadow-xl font-bungee text-[11px] sm:text-sm whitespace-nowrap';
+      el.textContent = label;
+      layer.innerHTML = '';
+      layer.appendChild(el);
+    }
+
+    function fireConfetti() {
+      const canvas = document.getElementById('confetti-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      const colors = ['#FFD60A', '#FF2A85', '#00F5D4', '#6366F1', '#10B981'];
+      const pieces = Array.from({ length: 65 }, () => ({
+        x: Math.random() * canvas.width,
+        y: -20 - Math.random() * 100,
+        w: 7 + Math.random() * 6,
+        h: 7 + Math.random() * 6,
+        vx: -2.5 + Math.random() * 5,
+        vy: 3 + Math.random() * 5,
+        rot: Math.random() * 360,
+        vrot: -6 + Math.random() * 12,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+      let tickCount = 0;
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        pieces.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rot += p.vrot;
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rot * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        tickCount++;
+        if (tickCount < 105) requestAnimationFrame(render);
+        else ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+      render();
+    }
+
+    function appendBubble(feedEl, sender, text) {
+      const row = document.createElement('div');
+      row.className = sender === 'user' ? 'flex justify-end' : 'flex justify-start';
+      const bubble = document.createElement('div');
+      bubble.className = sender === 'user'
+        ? 'max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-tr-xs bg-gradient-to-r from-[#6366F1] to-[#8B5CF6] text-white shadow-md text-xs sm:text-sm font-semibold leading-relaxed whitespace-pre-line break-words'
+        : 'max-w-[88%] px-3.5 py-2.5 rounded-2xl rounded-tl-xs bg-white/10 border border-white/15 text-slate-100 shadow-md text-xs sm:text-sm font-medium leading-relaxed whitespace-pre-line break-words';
+      bubble.innerHTML = escapeHtml(text);
+      row.appendChild(bubble);
+      feedEl.appendChild(row);
+      feedEl.scrollTop = feedEl.scrollHeight;
+    }
+
+    // -----------------------------
+    // 5. NAVIGATION & STRICT VIP GUARD
+    // -----------------------------
+    function syncDmArenaGate() {
+      const lockOverlay = document.getElementById('dm-lock-overlay');
+      const unlockedWrap = document.getElementById('dm-unlocked-wrapper');
+      if (lockOverlay && unlockedWrap) {
+        if (state.vipUnlocked) {
+          lockOverlay.classList.add('hidden');
+          unlockedWrap.classList.remove('hidden');
+        } else {
+          lockOverlay.classList.remove('hidden');
+          unlockedWrap.classList.add('hidden');
+        }
+      }
+    }
+
+    function syncTabs() {
+      for (let i = 1; i <= 4; i++) {
+        const btn = document.getElementById(`tab-btn-${i}`);
+        if (!btn) continue;
+        if (i === 3) {
+          btn.textContent = state.vipUnlocked ? '03. DM ARENA' : '🔒 03. DM ARENA';
+        }
+        if (i === state.stage) {
+          btn.className = 'snap-start shrink-0 min-h-[40px] py-2 px-3.5 sm:px-2 rounded-xl font-mono-code text-[11px] sm:text-xs font-extrabold bg-gradient-to-r from-[#FF2A85] to-[#8B5CF6] text-white shadow-md whitespace-nowrap sm:truncate cursor-pointer';
+          btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+        } else if (i === 3 && !state.vipUnlocked) {
+          btn.className = 'snap-start shrink-0 min-h-[40px] py-2 px-3.5 sm:px-2 rounded-xl font-mono-code text-[11px] sm:text-xs font-extrabold bg-white/5 text-[#FFD60A] hover:bg-white/10 whitespace-nowrap sm:truncate cursor-pointer';
+        } else {
+          btn.className = 'snap-start shrink-0 min-h-[40px] py-2 px-3.5 sm:px-2 rounded-xl font-mono-code text-[11px] sm:text-xs font-extrabold bg-white/5 text-slate-300 hover:bg-white/10 whitespace-nowrap sm:truncate cursor-pointer';
+        }
+      }
+    }
+
+    function handleDmArenaAccess() {
+      if (!state.vipUnlocked) {
+        playFx('buzzer');
+        setMood('🚪 VIP Gatekeeper');
+        showSticker('🔒 VIP ONLY: ₹39 PASS REQUIRED!');
+        openVipModal();
+        return;
+      }
+      goStage(3);
+    }
+
+    function goStage(num) {
+      if (num === 3 && !state.vipUnlocked) {
+        playFx('buzzer');
+        setMood('🚪 VIP Gatekeeper');
+        showSticker('🔒 DM ARENA SIRF ₹39 VIP KE LIYE!');
+        state.stage = 3;
+        for (let i = 1; i <= 4; i++) {
+          const sec = document.getElementById(`stage-${i}`);
+          if (sec) sec.classList.toggle('hidden', i !== 3);
+        }
+        syncDmArenaGate();
+        syncTabs();
+        openVipModal();
+        return;
+      }
+
+      playFx('click');
+      state.stage = num;
+      for (let i = 1; i <= 4; i++) {
+        const sec = document.getElementById(`stage-${i}`);
+        if (sec) sec.classList.toggle('hidden', i !== num);
+      }
+      syncDmArenaGate();
+      syncTabs();
+    }
+
+    function toggleLang() {
+      playFx('click');
+      state.lang = state.lang === 'hinglish' ? 'english' : 'hinglish';
+      document.getElementById('lang-label').textContent = state.lang.toUpperCase();
+      document.getElementById('lang-label-short').textContent = state.lang === 'hinglish' ? 'HI' : 'EN';
+      showSticker(state.lang === 'hinglish' ? '🇮🇳 HINGLISH MODE!' : '🌐 ENGLISH MODE!');
+    }
+
+    // -----------------------------
+    // 6. STAGE 01: LAXMI CHIT FUND OFFICIAL
+    // -----------------------------
+    function resetStage1Chat() {
+      const feed = document.getElementById('s1-feed');
+      feed.innerHTML = '';
+      const welcome = state.lang === 'hinglish'
+        ? 'Namaste! Laxmi Chit Fund Official mein swagat hai. Batao kaunsa dhandha kholna hai—ya koi bhi sawaal pucho, ya seedha bolo "Babu Bhaiya ko bulao"!'
+        : 'Welcome to Laxmi Chit Fund Official! Pitch any hustle idea, ask any question, or say "Take me to Babu Bhaiya" anytime!';
+      state.s1History = [{ role: 'model', parts: [{ text: welcome }] }];
+      appendBubble(feed, 'bot', welcome);
+    }
+
+    function handleStage1Submit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('s1-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      sendStage1Message(text);
+    }
+
+    function pickStarterIdea(ideaName) {
+      playFx('coin');
+      setIdea(ideaName);
+      showSticker('💡 HUSTLE LOCKED IN!');
+      sendStage1Message(`I want to start: ${ideaName}. Break down the 25-din ROI math and how I get my first ₹500!`);
+    }
+
+    async function sendStage1Message(userText) {
+      playFx('click');
+      const feed = document.getElementById('s1-feed');
+      const typing = document.getElementById('s1-typing');
+      const sendBtn = document.getElementById('s1-send-btn');
+
+      appendBubble(feed, 'user', userText);
+      state.s1History.push({ role: 'user', parts: [{ text: userText }] });
+      addXP(15);
+
+      const lower = userText.toLowerCase();
+      if (/babu|bhaiya|bulao|next|baat karao|chal/.test(lower)) {
+        const handoff = state.lang === 'hinglish'
+          ? 'Arre bilkul! Chal tujhe seedha Babu Bhaiya ke desk pe le chalta hoon—ab woh tera asli dhandha hisaab karenge!'
+          : 'Say no more! Taking you straight to Babu Bhaiya’s desk right now so he can sharpen your hustle!';
+        appendBubble(feed, 'bot', handoff);
+        state.s1History.push({ role: 'model', parts: [{ text: handoff }] });
+        showSticker('👓 HANDING OFF TO BABU BHAIYA!');
+        setTimeout(() => handoffToBabuBhaiya(), 800);
+        return;
+      }
+
+      if (userText.length > 10 && !/^(hi|hello|hey|who r u|who are you)/i.test(lower)) {
+        setIdea(userText);
+      }
+
+      typing.classList.remove('hidden');
+      sendBtn.disabled = true;
+
+      const langNote = state.lang === 'hinglish'
+        ? 'Reply in funny, energetic street-smart Hinglish.'
+        : 'Reply in witty, energetic English with desi scheme-announcer humor.';
+
+      const vipNote = state.vipUnlocked
+        ? 'The user has ALREADY unlocked the ₹39 VIP Pass. Do NOT ask them to buy VIP.'
+        : 'The user is on the free starter tier; keep it engaging and remind them they can say "Babu Bhaiya ko bulao" anytime.';
+
+      const sysPrompt = `You are "Laxmi Chit Fund Official" in the app "25 Din Mein Paisa Double".
+RULES:
+1. Answer ANY question accurately and cleverly in character (jokes, trivia, science like gravitation, school/life questions, OR business ideas). Never pretend non-business questions are a business idea.
+2. When a business idea is discussed, give fun "25-din ROI math" (e.g., 5 clients x ₹499 = ₹2,495 in 25 days with ₹0 capital) and roast fake crypto/dropshipping traps.
+3. Keep replies crisp (2-4 sentences) and entertaining.
+4. NEVER mention Titu Mama or Bhuvan Bam.
+5. ${vipNote}
+${langNote}`;
+
+      const fallback = state.lang === 'hinglish'
+        ? 'Arre wah! 25-din ROI math dekho: ₹0 investment mein agar 5 clients ko ₹499 ka sample becha toh seedha ₹2,495 jeb mein! Bata, pehle 3 clients kahan se pakdega ya Babu Bhaiya ko bulaun?'
+        : 'Look at that 25-day ROI math: ₹0 upfront cost, close just 5 clients at ₹499 and you pocket ₹2,495! Where will you find your first 3 buyers, or ready to meet Babu Bhaiya?';
+
+      const reply = await callGeminiText(sysPrompt, state.s1History, userText, fallback);
+      typing.classList.add('hidden');
+      sendBtn.disabled = false;
+
+      appendBubble(feed, 'bot', reply);
+      state.s1History.push({ role: 'model', parts: [{ text: reply }] });
+      playFx('coin');
+    }
+
+    function handoffToBabuBhaiya() {
+      playFx('coin');
+      goStage(2);
+      if (!state.vipUnlocked) setMood('🧐 Sizing You Up');
+      if (state.s2History.length <= 1 && state.activeIdea !== 'Exploring Zero-Cost Ideas') {
+        sendStage2Message(`Laxmi Chit Fund sent me! My business idea is: ${state.activeIdea}. How do I price it and get my first paying buyer?`);
+      }
+    }
+
+    // -----------------------------
+    // 7. STAGE 02: BABU BHAIYA'S DESK (STRICT VIP-AWARE MENTOR)
+    // -----------------------------
+    function syncStage2VipState() {
+      const chipBtn = document.getElementById('s2-vip-chip-btn');
+      const bottomBtn = document.getElementById('s2-bottom-arena-btn');
+      const chatTitle = document.getElementById('s2-chat-title');
+      const headline = document.getElementById('s2-header-headline');
+      const subBadge = document.getElementById('s2-sub-badge');
+
+      if (state.vipUnlocked) {
+        if (chipBtn) {
+          chipBtn.textContent = '👑 Enter VIP DM Arena →';
+          chipBtn.className = 'btn-spring min-h-[34px] bg-gradient-to-r from-[#00F5D4] to-[#10B981] text-[#090714] shrink-0 text-[11px] px-2.5 py-1 rounded-lg font-extrabold';
+        }
+        if (bottomBtn) {
+          bottomBtn.textContent = '👑 ENTER UNLOCKED VIP DM ARENA →';
+          bottomBtn.className = 'btn-spring min-h-[46px] bg-gradient-to-r from-[#00F5D4] to-[#10B981] text-[#090714] w-full py-3.5 rounded-xl font-bungee text-xs sm:text-sm';
+        }
+        if (chatTitle) {
+          chatTitle.innerHTML = 'Babu Rao Ganpatrao Apte <span class="ml-1.5 px-2 py-0.5 rounded bg-[#FFD60A] text-[#090714] font-mono-code text-[10px]">👑 VIP SETH</span>';
+        }
+        if (subBadge) {
+          subBadge.textContent = 'VIP Partner Mode • Exact Closing Scripts';
+        }
+        if (headline) {
+          headline.innerHTML = 'VIP SETH PARTNER MODE ACTIVE — GET EXACT CLOSING SCRIPTS FROM <span class="text-[#00F5D4]">BABU BHAIYA</span>!';
+        }
+        document.querySelectorAll('.s2-vip-promo-card').forEach(el => el.remove());
+      } else {
+        if (chipBtn) {
+          chipBtn.textContent = '🚪 Open ₹39 VIP Room';
+          chipBtn.className = 'btn-spring min-h-[34px] bg-[#FFD60A] text-[#090714] shrink-0 text-[11px] px-2.5 py-1 rounded-lg font-extrabold';
+        }
+        if (bottomBtn) {
+          bottomBtn.textContent = '🔒 ENTER ₹39 VIP DM ARENA →';
+          bottomBtn.className = 'btn-spring min-h-[46px] bg-gradient-to-r from-[#FF2A85] to-[#8B5CF6] text-white w-full py-3.5 rounded-xl font-bungee text-xs sm:text-sm';
+        }
+        if (chatTitle) {
+          chatTitle.textContent = 'Babu Rao Ganpatrao Apte';
+        }
+      }
+    }
+
+    function resetStage2Chat() {
+      const feed = document.getElementById('s2-feed');
+      feed.innerHTML = '';
+      state.s2Turns = 0;
+      state.s2PromoInjected = false;
+      syncStage2VipState();
+
+      let opener = '';
+      if (state.vipUnlocked) {
+        opener = state.lang === 'hinglish'
+          ? 'Arre waah mera VIP Seth! ₹39 ka VIP pass pehle hi le liya—ye baburao ka style hai! Ab koi darwaza band nahi hai; bata apna business idea, main tujhe seedha exact closing scripts, pricing math aur DM Arena jeetne ka asli jugaad dunga!'
+          : 'Welcome my VIP Seth! Since you already unlocked the ₹39 VIP Pass, all doors are wide open—tell me your business idea and I will hand you exact closing scripts, pricing math, and battle prep for the DM Arena!';
+      } else {
+        opener = state.lang === 'hinglish'
+          ? 'Utha le re baba! Aa gaya tu Babu Bhaiya ke desk pe. Pehle seedha bata—kaunsa dhandha kholna hai aur pehla ₹100 kahan se aayega?'
+          : 'Welcome to Babu Bhaiya’s desk! Tell me straight—what exact business are you starting and how will you earn your first ₹100?';
+      }
+
+      state.s2History = [{ role: 'model', parts: [{ text: opener }] }];
+      appendBubble(feed, 'bot', opener);
+    }
+
+    function handleStage2Submit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('s2-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      sendStage2Message(text);
+    }
+
+    function injectInlineVipPromo(feedEl) {
+      if (state.vipUnlocked) return;
+      state.s2PromoInjected = true;
+      setMood('🚪 VIP Gatekeeper');
+      const card = document.createElement('div');
+      card.className = 's2-vip-promo-card p-3.5 sm:p-4 rounded-2xl bg-gradient-to-r from-[#312E81]/90 to-[#831843]/90 border border-[#FFD60A]/60 shadow-lg space-y-2.5 stage-enter';
+      card.innerHTML = `
+        <div class="flex items-center justify-between">
+          <span class="font-mono-code text-[10px] font-extrabold bg-[#FFD60A] text-[#090714] px-2 py-0.5 rounded">🔒 PAID VIP DM ARENA</span>
+          <span class="font-mono-code text-[10px] font-extrabold bg-[#FF2A85] text-white px-2 py-0.5 rounded">₹39 ONLY</span>
+        </div>
+        <p class="text-xs text-white font-semibold leading-relaxed">
+          "₹39 bhar warna Babu Bhaiya ka darwaza band!" Unlock <strong>3 Stubborn Buyer Bosses</strong>, the <strong>Real Reply Decoder</strong> & <strong>VIP Seth Partner Mode</strong> right now!
+        </p>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button type="button" onclick="unlockVipPass()" class="btn-spring min-h-[40px] bg-gradient-to-r from-[#00F5D4] to-[#10B981] text-[#090714] px-4 py-2 rounded-xl font-extrabold text-xs">
+            Pay ₹39 & Unlock VIP →
+          </button>
+          <button type="button" onclick="openVipModal(); triggerKanjoosRoast();" class="btn-spring min-h-[40px] bg-white/10 text-slate-200 px-3.5 py-2 rounded-xl font-mono-code text-[11px] font-bold">
+            Nahi dena ₹39 😒
+          </button>
+        </div>
+      `;
+      feedEl.appendChild(card);
+      feedEl.scrollTop = feedEl.scrollHeight;
+    }
+
+    async function sendStage2Message(userText) {
+      playFx('click');
+      const feed = document.getElementById('s2-feed');
+      const typing = document.getElementById('s2-typing');
+      const sendBtn = document.getElementById('s2-send-btn');
+
+      appendBubble(feed, 'user', userText);
+      state.s2History.push({ role: 'user', parts: [{ text: userText }] });
+      state.s2Turns += 1;
+      addXP(20);
+
+      if (userText.length > 8 && !userText.startsWith('🙏') && !userText.startsWith('🔥')) {
+        setIdea(userText);
+      }
+
+      typing.classList.remove('hidden');
+      sendBtn.disabled = true;
+
+      const langNote = state.lang === 'hinglish'
+        ? 'Speak in authentic, hilarious Hinglish (like Paresh Rawal’s Babu Bhaiya).'
+        : 'Speak in witty, punchy English with Babu Bhaiya’s grumpy-yet-wise mentor personality.';
+
+      const shouldPitchVip = !state.vipUnlocked && state.s2Turns >= 2 && !state.s2PromoInjected;
+
+      let vipRule = '';
+      if (state.vipUnlocked) {
+        vipRule = `VIP SETH PARTNER MODE (MANDATORY): The user has ALREADY purchased the ₹39 VIP Pass! NEVER ask them to buy VIP, pay ₹39, or unlock anything again. Give upgraded VIP service: share exact copy-paste customer closing scripts, real pricing math, objection counters, and encourage them to test their pitch in their unlocked Stage 03 DM Arena.`;
+      } else if (shouldPitchVip) {
+        vipRule = `STRATEGIC VIP PITCH: Now that you have helped shape their idea, tell them at the end of your reply: "₹39 bhar warna Babu Bhaiya ka darwaza band!" so they unlock the DM Arena and practice closing stubborn buyers.`;
+      } else {
+        vipRule = `Keep it practical and funny; end with 1 sharp follow-up question about their pricing or first customer. If they ask about the ₹39 VIP pass, pitch it enthusiastically.`;
+      }
+
+      const sysPrompt = `You are Babu Rao Ganpatrao Apte ("Babu Bhaiya")—grumpy-on-the-outside, street-smart, practical Indian business mentor with iconic glasses & dhoti vibe.
+RULES:
+1. Answer ANY question accurately and practically (pricing, scripts, trivia, exams, science, life, OR startup ideas).
+2. Use iconic catchphrases ("Utha le re baba", "Ye baburao ka style hai", calling them "dhondu") mixed with real zero-BS business sense.
+3. Keep replies crisp (${state.vipUnlocked ? '3-4 actionable sentences' : '2-3 sentences'}).
+4. NEVER mention Titu Mama or Bhuvan Bam.
+5. ${vipRule}
+${langNote}`;
+
+      const fallback = state.vipUnlocked
+        ? (state.lang === 'hinglish'
+            ? 'Ye baburao ka VIP style hai! Client ko seedha yeh message bhej: "Bhai 15-sec ka free sample bhej raha hoon, pasand aaye tabhi ₹499 finalize karenge." Ab chal unlocked DM Arena mein @delulu.bhaiya ko tod ke dikha!'
+            : 'That is the VIP Babu Bhaiya style! Send this exact opener: "Made a 15-sec preview for you—if you like it, we lock ₹499." Go test it inside your unlocked DM Arena right now!')
+        : (state.lang === 'hinglish'
+            ? 'Utha le re baba! Sun dhondu, pehle 5 customers ko 15-sec ka sample dikha aur seedha ₹499 maang. Muft mein kaam karega toh ghar kaise chalega? Bata kisko pitch karega aaj?'
+            : 'Listen dhondu! Show a quick 15-sec sample to 5 real people and ask for ₹499 upfront. Who are you pitching first today?');
+
+      const reply = await callGeminiText(sysPrompt, state.s2History, userText, fallback);
+      typing.classList.add('hidden');
+      sendBtn.disabled = false;
+
+      appendBubble(feed, 'bot', reply);
+      state.s2History.push({ role: 'model', parts: [{ text: reply }] });
+      playFx('coin');
+
+      if (shouldPitchVip && !state.vipUnlocked) {
+        injectInlineVipPromo(feed);
+      }
+    }
+
+    function renderBlueprintSteps(steps) {
+      const box = document.getElementById('bp-steps-container');
+      if (!box) return;
+      box.innerHTML = '';
+      steps.forEach((step, i) => {
+        const div = document.createElement('div');
+        div.className = 'p-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-slate-200 leading-relaxed';
+        div.innerHTML = `<span class="font-mono-code text-[10px] font-extrabold text-[#38BDF8] mr-1.5">DAY ${i === 0 ? '1–2' : i === 1 ? '3–4' : '5–7'}:</span>${escapeHtml(step)}`;
+        box.appendChild(div);
+      });
+    }
+
+    async function generateCustomBlueprint() {
+      playFx('click');
+      const btn = document.getElementById('refresh-bp-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Working...';
+
+      const fallback = {
+        cost: '₹0',
+        time: '3–5 DAYS',
+        price: '₹499',
+        steps: [
+          `Build 1 quick 15-sec sample/demo for "${state.activeIdea}" using free mobile or web tools.`,
+          'Message 15 local shop owners, creators, or classmates with your preview.',
+          'Close your first 2 paying starter clients at ₹499 via UPI before spending ₹1 on ads.'
+        ],
+        killRule: 'If 15 real prospects see your sample and 0 reply with curiosity, change your offer immediately!'
+      };
+
+      const schema = {
+        type: 'OBJECT',
+        properties: {
+          cost: { type: 'STRING' },
+          time: { type: 'STRING' },
+          price: { type: 'STRING' },
+          steps: { type: 'ARRAY', items: { type: 'STRING' } },
+          killRule: { type: 'STRING' }
+        },
+        required: ['cost', 'time', 'price', 'steps', 'killRule']
+      };
+
+      const data = await callGeminiJson(
+        'You are Babu Bhaiya, a practical Indian business mentor. Never mention Titu Mama or Bhuvan Bam.',
+        `Create a 7-day zero-capital business plan for: "${state.activeIdea}". Return JSON with cost, time, price (₹199-₹999), 3 concise steps, and 1 blunt killRule.`,
+        schema,
+        fallback
+      );
+
+      document.getElementById('bp-cost').textContent = data.cost || '₹0';
+      document.getElementById('bp-time').textContent = data.time || '3–5 DAYS';
+      document.getElementById('bp-price').textContent = data.price || '₹499';
+      renderBlueprintSteps((data.steps || fallback.steps).slice(0, 3));
+      document.getElementById('bp-kill-rule').textContent = data.killRule || fallback.killRule;
+
+      btn.disabled = false;
+      btn.textContent = '⚡ Refresh';
+      playFx('coin');
+      showSticker('🎯 7-DAY BLUEPRINT UPDATED!');
+    }
+
+    // -----------------------------
+    // 8. ₹39 VIP MODAL + 5 ESCALATING KANJOOS ROASTS
+    // -----------------------------
+    function openVipModal() {
+      playFx('click');
+      document.getElementById('vip-modal').classList.remove('hidden');
+    }
+
+    function closeVipModal() {
+      playFx('click');
+      document.getElementById('vip-modal').classList.add('hidden');
+    }
+
+    function triggerKanjoosRoast() {
+      playFx('buzzer');
+      state.kanjoosCount += 1;
+      setMood('🩴 Chappal Alert!');
+      const roasts = kanjoosRoasts[state.lang] || kanjoosRoasts.hinglish;
+      const idx = Math.min(state.kanjoosCount - 1, roasts.length - 1);
+
+      const box = document.getElementById('kanjoos-roast-box');
+      box.classList.remove('hidden', 'shake-card');
+      void box.offsetWidth;
+      box.classList.add('shake-card');
+
+      document.getElementById('kanjoos-count-num').textContent = state.kanjoosCount;
+      document.getElementById('kanjoos-roast-text').textContent = roasts[idx];
+      showSticker('🩴 KANJOOS ALERT! ₹39 BHAR!');
+    }
+
+    function unlockVipPass() {
+      playFx('coin');
+      state.vipUnlocked = true;
+      closeVipModal();
+
+      const vipPill = document.getElementById('vip-badge-pill');
+      vipPill.textContent = '👑 ₹39 VIP ACTIVE';
+      vipPill.className = 'font-mono-code text-[9px] sm:text-[10px] font-extrabold px-2 py-0.5 rounded-md bg-[#00F5D4] text-[#090714]';
+
+      const hudVipBtn = document.getElementById('hud-vip-room-btn');
+      if (hudVipBtn) {
+        hudVipBtn.textContent = '👑 DM Arena →';
+        hudVipBtn.className = 'btn-spring min-h-[42px] bg-gradient-to-r from-[#FFD60A] to-[#F59E0B] text-[#090714] py-2 px-2.5 sm:px-3 rounded-xl font-extrabold text-[11px] sm:text-xs text-center';
+      }
+
+      const guideStep3 = document.getElementById('guide-step3-title');
+      if (guideStep3) {
+        guideStep3.textContent = '👑 VIP DM Arena & Decoder Unlocked';
+        guideStep3.className = 'text-xs font-extrabold text-[#00F5D4]';
+      }
+
+      syncStage2VipState();
+
+      const s2Feed = document.getElementById('s2-feed');
+      if (s2Feed) {
+        const vipMsg = state.lang === 'hinglish'
+          ? '👑 VIP PASS ACTIVATED! Arre waah mera VIP Seth—ab ₹39 ki koi baat nahi hogi! Teri VIP partner service chalu: ab main tujhe exact closing scripts aur tough buyers ko patane ka asli jugaad dunga. DM Arena bhi khul gaya hai!'
+          : '👑 VIP PASS ACTIVATED! Welcome VIP Seth—no more ₹39 gatekeeping! Your VIP partner mode is live with exact closing scripts, pricing math, and full access to the Tough Customer DM Arena!';
+        state.s2History.push({ role: 'model', parts: [{ text: vipMsg }] });
+        appendBubble(s2Feed, 'bot', vipMsg);
+      }
+
+      setMood('👑 VIP Partner');
+      addXP(50);
+      fireConfetti();
+      showSticker('👑 VIP UNLOCKED! SETH MODE ON!');
+      goStage(3);
+    }
+
+    // -----------------------------
+    // 9. STAGE 03: TOUGH CUSTOMER DM ARENA & REAL REPLY DECODER (VIP ONLY)
+    // -----------------------------
+    function selectBuyer(key) {
+      if (!state.vipUnlocked) {
+        handleDmArenaAccess();
+        return;
+      }
+      playFx('click');
+      state.buyerKey = key;
+      ['delulu', 'ghoster', 'haggler'].forEach(k => {
+        const card = document.getElementById(`buyer-card-${k}`);
+        if (!card) return;
+        card.className = k === key
+          ? 'snap-start shrink-0 w-[250px] sm:w-auto btn-spring bg-gradient-to-r from-[#065F46] to-[#1E1B4B] border border-[#00F5D4] p-3 sm:p-3.5 rounded-2xl text-left flex items-center gap-2.5 sm:gap-3'
+          : 'snap-start shrink-0 w-[250px] sm:w-auto btn-spring bg-white/5 hover:bg-white/10 border border-white/15 p-3 sm:p-3.5 rounded-2xl text-left flex items-center gap-2.5 sm:gap-3';
+      });
+      resetArenaChat();
+    }
+
+    function setInterest(val) {
+      state.interest = Math.max(5, Math.min(100, val));
+      const fill = document.getElementById('interest-fill');
+      const lbl = document.getElementById('interest-label');
+      fill.style.width = `${state.interest}%`;
+      lbl.textContent = `${state.interest}%`;
+      if (state.interest >= 85) {
+        fill.className = 'h-full bg-[#00F5D4] transition-all duration-300';
+      } else if (state.interest >= 45) {
+        fill.className = 'h-full bg-[#FFD60A] transition-all duration-300';
+      } else {
+        fill.className = 'h-full bg-[#FF2A85] transition-all duration-300';
+      }
+    }
+
+    function resetArenaChat() {
+      const b = buyers[state.buyerKey];
+      const av = document.getElementById('arena-avatar');
+      av.textContent = b.avatar;
+      av.className = `w-9 h-9 rounded-xl ${b.badgeClass} font-bungee text-xs flex items-center justify-center shrink-0`;
+      document.getElementById('arena-name').textContent = b.name;
+      document.getElementById('arena-desc').textContent = b.desc;
+
+      setInterest(35);
+      const feed = document.getElementById('arena-feed');
+      feed.innerHTML = '';
+      state.arenaHistory = [{ role: 'model', parts: [{ text: b.opener }] }];
+      appendBubble(feed, 'bot', b.opener);
+    }
+
+    function fillArenaPitch(kind) {
+      if (!state.vipUnlocked) {
+        handleDmArenaAccess();
+        return;
+      }
+      playFx('click');
+      const inp = document.getElementById('arena-input');
+      inp.value = kind === 'good'
+        ? 'Hey! Made a 15-sec sample for you—dekhoge? ₹499 starter test.'
+        : 'Dear Sir, greetings! We offer premium digital solutions for your esteemed brand.';
+      inp.focus();
+    }
+
+    function handleArenaSubmit(e) {
+      e.preventDefault();
+      if (!state.vipUnlocked) {
+        handleDmArenaAccess();
+        return;
+      }
+      const inp = document.getElementById('arena-input');
+      const text = inp.value.trim();
+      if (!text) return;
+      inp.value = '';
+      sendArenaMessage(text);
+    }
+
+    async function sendArenaMessage(userText) {
+      if (!state.vipUnlocked) {
+        handleDmArenaAccess();
+        return;
+      }
+      playFx('click');
+      const feed = document.getElementById('arena-feed');
+      const typing = document.getElementById('arena-typing');
+      const sendBtn = document.getElementById('arena-send-btn');
+
+      appendBubble(feed, 'user', userText);
+      state.arenaHistory.push({ role: 'user', parts: [{ text: userText }] });
+      typing.classList.remove('hidden');
+      sendBtn.disabled = true;
+
+      const b = buyers[state.buyerKey];
+      const schema = {
+        type: 'OBJECT',
+        properties: {
+          reply: { type: 'STRING' },
+          delta: { type: 'INTEGER' },
+          coachTip: { type: 'STRING' }
+        },
+        required: ['reply', 'delta', 'coachTip']
+      };
+
+      const isGood = userText.length < 130 && !/dear sir|greetings|esteemed/i.test(userText);
+      const fallback = {
+        reply: isGood
+          ? 'Hmm 15-sec sample dikha pehle—agar quality solid hui toh ₹499 done.'
+          : 'Bro ye copy-paste Dear Sir template mat bhej 💀 seen.',
+        delta: isGood ? 25 : -15,
+        coachTip: isGood
+          ? 'Solid! Short human texts + quick proof win buyers every time.'
+          : 'Drop formal words—text like a normal human with a 15s preview!'
+      };
+
+      const res = await callGeminiJson(
+        b.personaPrompt,
+        `Current interest: ${state.interest}%. Recent DM history:\n${state.arenaHistory.slice(-6).map(m => `${m.role}: ${m.parts[0].text}`).join('\n')}\nReturn JSON with reply (1-2 sentences in character), delta (integer -25 to +30), and coachTip (1-sentence Babu Bhaiya coaching tip).`,
+        schema,
+        fallback
+      );
+
+      typing.classList.add('hidden');
+      sendBtn.disabled = false;
+
+      appendBubble(feed, 'bot', res.reply || fallback.reply);
+      state.arenaHistory.push({ role: 'model', parts: [{ text: res.reply || fallback.reply }] });
+
+      const delta = Number(res.delta) || 0;
+      setInterest(state.interest + delta);
+
+      const pill = document.getElementById('arena-delta-pill');
+      pill.classList.remove('hidden');
+      if (delta >= 0) {
+        pill.textContent = `+${delta}%`;
+        pill.className = 'font-mono-code text-[11px] font-extrabold px-2 py-0.5 rounded bg-[#00F5D4] text-[#090714]';
+        playFx('coin');
+      } else {
+        pill.textContent = `${delta}%`;
+        pill.className = 'font-mono-code text-[11px] font-extrabold px-2 py-0.5 rounded bg-[#FF2A85] text-white';
+        playFx('buzzer');
+      }
+
+      document.getElementById('arena-coach-text').textContent = res.coachTip || fallback.coachTip;
+
+      if (state.interest >= 85) {
+        addXP(100);
+        fireConfetti();
+        showSticker('🏆 DEAL CLOSED! PAISA HI PAISA!');
+      }
+    }
+
+    async function runReplyDecoder() {
+      if (!state.vipUnlocked) {
+        handleDmArenaAccess();
+        return;
+      }
+      const msg = document.getElementById('decoder-input').value.trim();
+      if (!msg) return;
+      playFx('click');
+
+      const btn = document.getElementById('decoder-btn');
+      const out = document.getElementById('decoder-output');
+      btn.disabled = true;
+      btn.textContent = '⏳ Decoding...';
+
+      const fallback = `🔍 WHAT THEY ACTUALLY MEAN:\nThey are hesitating on value or price—not a hard "no", they just want proof before paying.\n\n💬 NATURAL COMEBACK:\n"Totally fair! Let me send a quick 15-sec preview first—if you love it, we lock ₹499!"`;
+
+      const reply = await callGeminiText(
+        'You are Babu Bhaiya, a sharp Indian sales mentor. Never mention Titu Mama or Bhuvan Bam.',
+        [],
+        `A freelancer received this real WhatsApp/Instagram DM reply: "${msg}".\nGive:\n1) WHAT THEY ACTUALLY MEAN (1 crisp sentence)\n2) NATURAL COMEBACK (1 short, confident copy-paste message in Hinglish/English under 25 words).`,
+        fallback
+      );
+
+      out.textContent = reply;
+      out.classList.remove('hidden');
+      btn.disabled = false;
+      btn.textContent = 'Decode & Write Comeback →';
+      playFx('coin');
+    }
+
+    // -----------------------------
+    // 10. STAGE 04: STARTUP CRISIS LAB
+    // -----------------------------
+    function selectCrisis(idx) {
+      playFx('click');
+      state.crisisIdx = idx;
+      [0, 1, 2].forEach(i => {
+        const b = document.getElementById(`crisis-btn-${i}`);
+        b.className = i === idx
+          ? 'btn-spring min-h-[38px] bg-gradient-to-r from-[#FF2A85] to-[#8B5CF6] text-white px-3 py-1.5 rounded-xl font-mono-code text-xs font-extrabold'
+          : 'btn-spring min-h-[38px] bg-white/10 text-slate-200 px-3 py-1.5 rounded-xl font-mono-code text-xs font-bold';
+      });
+      document.getElementById('crisis-tag').textContent = crises[idx].tag;
+      document.getElementById('crisis-scenario').textContent = crises[idx].scenario;
+      document.getElementById('crisis-verdict-box').classList.add('hidden');
+      document.getElementById('crisis-input').value = '';
+    }
+
+    async function handleCrisisSubmit(e) {
+      e.preventDefault();
+      const inp = document.getElementById('crisis-input');
+      const ans = inp.value.trim();
+      if (!ans) return;
+      playFx('click');
+
+      const btn = document.getElementById('crisis-grade-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Grading...';
+
+      const schema = {
+        type: 'OBJECT',
+        properties: {
+          score: { type: 'INTEGER' },
+          verdict: { type: 'STRING' }
+        },
+        required: ['score', 'verdict']
+      };
+
+      const fallback = {
+        score: 9,
+        verdict: 'Ye baburao ka style hai! ₹80 wale cousin ke paas jaane de—tu apna ₹499 value aur 15-sec sample proof hold karke jeet gaya!'
+      };
+
+      const res = await callGeminiJson(
+        'You are Babu Bhaiya grading a founder’s crisis response. Never mention Titu Mama or Bhuvan Bam.',
+        `Crisis: ${crises[state.crisisIdx].scenario}\nUser Response: "${ans}"\nReturn JSON with score (1-10) and verdict (2 witty, street-smart sentences in Hinglish/English).`,
+        schema,
+        fallback
+      );
+
+      document.getElementById('crisis-score-badge').textContent = `${res.score || 9}/10`;
+      document.getElementById('crisis-verdict-text').textContent = res.verdict || fallback.verdict;
+      document.getElementById('crisis-verdict-box').classList.remove('hidden');
+
+      btn.disabled = false;
+      btn.textContent = 'Grade My Reply ★';
+      addXP(30);
+      playFx('coin');
+      if ((res.score || 9) >= 8) fireConfetti();
+    }
+
+    // -----------------------------
+    // 11. SPIN THE JUGAAD WHEEL
+    // -----------------------------
+    function drawWheel() {
+      const canvas = document.getElementById('wheel-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const cx = canvas.width / 2;
+      const cy = canvas.height / 2;
+      const r = cx - 4;
+      const arc = (2 * Math.PI) / wheelSlices.length;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      wheelSlices.forEach((s, i) => {
+        const start = state.wheelAngle + i * arc;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, r, start, start + arc);
+        ctx.closePath();
+        ctx.fillStyle = s.color;
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#090714';
+        ctx.stroke();
+
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(start + arc / 2);
+        ctx.textAlign = 'right';
+        ctx.fillStyle = s.text;
+        ctx.font = '800 12px "Plus Jakarta Sans", sans-serif';
+        ctx.fillText(s.label, r - 14, 4);
+        ctx.restore();
+      });
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 18, 0, 2 * Math.PI);
+      ctx.fillStyle = '#090714';
+      ctx.fill();
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = '#FFD60A';
+      ctx.stroke();
+    }
+
+    function openWheelModal() {
+      playFx('click');
+      document.getElementById('wheel-modal').classList.remove('hidden');
+      drawWheel();
+    }
+
+    function closeWheelModal() {
+      playFx('click');
+      document.getElementById('wheel-modal').classList.add('hidden');
+    }
+
+    function spinWheel() {
+      if (state.wheelSpinning) return;
+      state.wheelSpinning = true;
+      document.getElementById('wheel-result-panel').classList.add('hidden');
+      const btn = document.getElementById('wheel-spin-btn');
+      btn.disabled = true;
+
+      const totalRot = (4 + Math.random() * 4) * Math.PI * 2;
+      const dur = 2400;
+      const initAngle = state.wheelAngle;
+      const t0 = performance.now();
+      let lastTick = 0;
+
+      function step(now) {
+        const p = Math.min((now - t0) / dur, 1);
+        const ease = 1 - Math.pow(1 - p, 3);
+        state.wheelAngle = initAngle + totalRot * ease;
+        drawWheel();
+
+        if (now - lastTick > 95) {
+          playFx('tick');
+          lastTick = now;
+        }
+
+        if (p < 1) {
+          requestAnimationFrame(step);
+        } else {
+          state.wheelSpinning = false;
+          btn.disabled = false;
+          const arc = (2 * Math.PI) / wheelSlices.length;
+          const ptr = (1.5 * Math.PI - (state.wheelAngle % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
+          const idx = Math.floor(ptr / arc) % wheelSlices.length;
+          state.wheelPicked = wheelSlices[idx].full;
+          document.getElementById('wheel-picked-text').textContent = state.wheelPicked;
+          document.getElementById('wheel-result-panel').classList.remove('hidden');
+          addXP(40);
+          playFx('coin');
+          fireConfetti();
+        }
+      }
+      requestAnimationFrame(step);
+    }
+
+    function useWheelIdea() {
+      if (!state.wheelPicked) return;
+      closeWheelModal();
+      goStage(1);
+      pickStarterIdea(state.wheelPicked);
+    }
+
+    // -----------------------------
+    // 12. FRIEND SCORECARD MODAL
+    // -----------------------------
+    function openRateModal() {
+      playFx('click');
+      document.getElementById('rate-copied-msg').classList.add('hidden');
+      document.getElementById('rate-modal').classList.remove('hidden');
+    }
+
+    function closeRateModal() {
+      playFx('click');
+      document.getElementById('rate-modal').classList.add('hidden');
+    }
+
+    function setScorecardRating(num) {
+      playFx('coin');
+      state.scoreRating = num;
+      document.querySelectorAll('.rate-num-btn').forEach(btn => {
+        const isMatch = btn.textContent.startsWith(`${num}/`);
+        btn.className = isMatch
+          ? 'rate-num-btn btn-spring min-h-[40px] bg-[#FFD60A] text-[#090714] py-2 rounded-xl font-mono-code text-xs font-extrabold'
+          : 'rate-num-btn btn-spring min-h-[40px] bg-white/10 text-white py-2 rounded-xl font-mono-code text-xs font-extrabold';
+      });
+    }
+
+    function copyScorecardSummary() {
+      playFx('coin');
+      const note = document.getElementById('rate-comment').value.trim() || 'Babu Bhaiya ne kanjoosi ka bhoot utaar diya!';
+      const summary = `🚀 25 Din Mein Paisa Double Scorecard\n⭐ Rating: ${state.scoreRating}/10\n💡 Active Hustle: ${state.activeIdea}\n⚡ Hustle XP: ${state.xp} XP\n💬 Review: "${note}"`;
+      const ta = document.createElement('textarea');
+      ta.value = summary;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      document.getElementById('rate-copied-msg').classList.remove('hidden');
+      fireConfetti();
+    }
+
+    // -----------------------------
+    // 13. 3D TILT PASS & BOOTSTRAP
+    // -----------------------------
+    function initTiltPass() {
+      const card = document.getElementById('dhandha-pass-card');
+      if (!card) return;
+      card.addEventListener('mousemove', (e) => {
+        if (window.innerWidth < 768) return;
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `rotateY(${x * 9}deg) rotateX(${-y * 9}deg)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'rotateY(0deg) rotateX(0deg)';
+      });
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTiltPass();
+      syncDmArenaGate();
+      syncTabs();
+      resetStage1Chat();
+      resetStage2Chat();
+      resetArenaChat();
+      drawWheel();
+      renderBlueprintSteps([
+        'Build 1 quick 15-sec sample/demo using free mobile or web tools.',
+        'Message 15 local shop owners, creators, or classmates with your preview.',
+        'Close your first 2 paying starter clients at ₹499 via UPI before spending ₹1 on ads.'
+      ]);
+    });
+  </script>
+</body>
+</html>
