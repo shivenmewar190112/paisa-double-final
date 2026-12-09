@@ -31,7 +31,7 @@ export default async (request) => {
     if (systemInstruction) payload.systemInstruction = systemInstruction;
     if (generationConfig) payload.generationConfig = generationConfig;
 
-    const models = ["gemini-2.5-flash", "gemini-2.0-flash"];
+    const models = ["gemini-3.8-flash", "gemini-3.8-flash-lite", "gemini-3-flash-preview"];
     let lastStatus = 500;
     let lastErr = "Gemini API request failed";
 
